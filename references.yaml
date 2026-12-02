@@ -129,7 +129,8 @@ references:
     author:
       - {family: Moretti, given: Franco}
     container-title: New Left Review
-    volume: "68"
+    volume: "2"
+    issue: "68"
     page: 80-102
     issued: {date-parts: [[2011]]}
     DOI: 10.64590/vko
@@ -192,6 +193,19 @@ references:
     page: 1-15
     issued: {date-parts: [[2007]]}
     DOI: 10.1007/s11098-007-9097-9
+  - id: klauk2016
+    type: article-journal
+    title: More on narrative closure
+    author:
+      - {family: Klauk, given: Tobias}
+      - {family: Köppe, given: Tilmann}
+      - {family: Onea, given: Edgar}
+    container-title: Journal of Literary Semantics
+    volume: "45"
+    issue: "1"
+    page: 21-48
+    issued: {date-parts: [[2016]]}
+    DOI: 10.1515/jls-2016-0003
   - id: genette1980
     type: book
     title: "Narrative discourse: An essay in method"

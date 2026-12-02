@@ -193,6 +193,41 @@ def main():
                "closure_mean_abs_diff": r(np.mean([abs(p - q) for p, q in both])),
                "closure_pooled_a": r(sum(x["payoffs"] for x in a) / sum(x["setups"] for x in a)),
                "closure_pooled_b": r(sum(y["payoffs"] for y in b) / sum(y["setups"] for y in b))}
+        # by medium, with percentile bootstrap intervals over texts (seeded)
+        rng = np.random.default_rng(SEED)
+        def icc_ci(x, y, n_boot=2000):
+            x, y = np.asarray(x, float), np.asarray(y, float)
+            vals = []
+            for _ in range(n_boot):
+                i = rng.integers(0, len(x), len(x))
+                if np.ptp(np.concatenate([x[i], y[i]])) == 0:
+                    continue
+                v = st.icc_2_1(x[i], y[i])
+                if np.isfinite(v):
+                    vals.append(v)
+            lo, hi = np.quantile(vals, [0.025, 0.975])
+            return [r(lo), r(hi)]
+        out["events_icc_ci95"] = icc_ci([x["events"] for x in a], [y["events"] for y in b])
+        out["density_icc_ci95"] = icc_ci([x["events_per_100_words"] for x in a], [y["events_per_100_words"] for y in b])
+        out["closure_icc_ci95"] = icc_ci([p for p, _ in both], [q for _, q in both])
+        by = {}
+        for med in MEDIA:
+            idx = [i for i, k in enumerate(keys) if wmap[k[1]]["medium"] == med]
+            if len(idx) < 4:
+                continue
+            ea, eb = [a[i]["events"] for i in idx], [b[i]["events"] for i in idx]
+            da, db = [a[i]["events_per_100_words"] for i in idx], [b[i]["events_per_100_words"] for i in idx]
+            cb = [(a[i]["closure"], b[i]["closure"]) for i in idx if a[i]["closure"] is not None and b[i]["closure"] is not None]
+            by[med] = {"n_texts": len(idx),
+                       "events_icc": r(st.icc_2_1(ea, eb)), "events_icc_ci95": icc_ci(ea, eb),
+                       "events_spearman": r(st.spearman(ea, eb)),
+                       "events_mean_abs_diff": r(np.mean(np.abs(np.subtract(ea, eb))), 2),
+                       "events_max_abs_diff": int(np.max(np.abs(np.subtract(ea, eb)))),
+                       "events_median_rel_diff": r(np.median(np.abs(np.subtract(ea, eb)) / ((np.add(ea, eb)) / 2))),
+                       "density_icc": r(st.icc_2_1(da, db)), "density_icc_ci95": icc_ci(da, db),
+                       "closure_icc": r(st.icc_2_1(*zip(*cb))), "closure_icc_ci95": icc_ci(*zip(*cb)),
+                       "closure_mean_abs_diff": r(np.mean([abs(p - q) for p, q in cb]))}
+        out["by_medium"] = by
         return out, keys, a, b
     res["reliability"] = {}
     rel2, keys2, a2, b2 = agreement(SECOND)
@@ -244,6 +279,7 @@ def main():
         "events_per_10min_median": r(10 * np.median(d), 2),
         "events_per_10min_min": r(10 * d.min(), 2), "events_per_10min_max": r(10 * d.max(), 2),
         "variance_share_words_per_minute": r(share_words), "variance_share_events_per_word": r(1 - share_words),
+        "r_squared_log_density_on_log_words_per_min": r(st.pearson(ld, lw) ** 2),
         "spearman_density_words_per_min": r(st.spearman(d, wpm)),
         "spearman_density_inverse_runtime": r(st.spearman(d, [1 / runtimes[w]["minutes"] for w in screen])),
         "film_words_per_min_median": r(np.median([pm[w]["words"] / runtimes[w]["minutes"] for w in screen if wmap[w]["medium"] == "film"]), 2),
@@ -287,6 +323,19 @@ def main():
                 vals = {w: T[(coder, src, w)]["events"] / runtimes[w]["minutes"] for w in ws}
                 tv_top[f"{coder}|{src}"] = {"n": len(ws), "top": max(vals, key=vals.get),
                                             "top_events_per_10min": r(10 * max(vals.values()), 2)}
+    variant_sets = []
+    for coder in (PRIMARY, SECOND, RETEST):
+        for src in ("en_cur", "en_list", "en_old"):
+            if f"{coder}|{src}" in tv_top:
+                variant_sets.append((coder, src, {w for w in wmap if wmap[w]["medium"] == "tv" and (coder, src, w) in T}))
+    common = sorted(set.intersection(*[v[2] for v in variant_sets]))
+    common_top = {}
+    for coder, src, _ in variant_sets:
+        vals = {w: T[(coder, src, w)]["events"] / runtimes[w]["minutes"] for w in common}
+        common_top[f"{coder}|{src}"] = {"top": max(vals, key=vals.get), "top_events_per_10min": r(10 * max(vals.values()), 2)}
+    stab["tv_common_cohort"] = {"episodes": common, "n": len(common), "top_by_variant": common_top,
+                                "distinct_winners": len({v["top"] for v in common_top.values()}),
+                                "winners": sorted({v["top"] for v in common_top.values()})}
     stab["tv_most_dense_by_variant"] = tv_top
     stab["tv_distinct_winners"] = len({v["top"] for v in tv_top.values()})
     stab["tv_variants"] = len(tv_top)
@@ -337,7 +386,28 @@ def main():
             perm.update(dict(zip(wm, shuffled)))
         if abs(strat_stat(ws, lambda w: pm[w]["events_per_100_words"], lambda w: perm[w])) >= abs(obs_s) - 1e-12:
             cnt_s += 1
+    boot_s = []
+    for _ in range(5000):
+        pick = []
+        for med in MEDIA:
+            wm = [w for w in ws if wmap[w]["medium"] == med]
+            pick += [wm[i] for i in rng_s.integers(0, len(wm), len(wm))]
+        sub = {}
+        vals_d, vals_c, meds = [], [], []
+        v = 0.0
+        tot = 0
+        for med in MEDIA:
+            wm = [w for w in pick if wmap[w]["medium"] == med]
+            dd = [pm[w]["events_per_100_words"] for w in wm]
+            cc = [pm[w]["closure"] for w in wm]
+            if len(wm) >= 4 and np.ptp(dd) > 0 and np.ptp(cc) > 0:
+                v += len(wm) * st.spearman(dd, cc)
+                tot += len(wm)
+        if tot:
+            boot_s.append(v / tot)
+    lo_s, hi_s = np.quantile(boot_s, [0.025, 0.975])
     tradeoff["stratified_events_per_100_words"] = {"n": len(ws), "weighted_within_medium_spearman": r(obs_s),
+                                                   "ci95": [r(lo_s), r(hi_s)],
                                                    "perm_p": r((cnt_s + 1) / 5001)}
     res["tradeoff"] = tradeoff
     # closure by medium: films versus TV episodes (permutation test on the difference in means)
@@ -380,6 +450,11 @@ def main():
             "events": n, "trinity_events": len(tri), "neo_events": len(neo_ev), "joint_events": len(both),
             "joint_share_of_trinity_events": r(len(both) / len(tri)) if tri else None,
             "setups": m["setups"], "setups_involving_trinity": len(setups_tri),
+            "setups_involving_trinity_detail": [{"id": s_["id"], "question": s_.get("question"), "opened_at": s_["event"],
+                                                 "payoff": s_.get("payoff"),
+                                                 "trinity_at": ("opening " if s_["event"] in tri_ids else "")
+                                                 + ("payoff" if s_.get("payoff") in tri_ids else "")} for s_ in setups_tri],
+            "love_prophecy_coded_as_setup": any("love" in (s_.get("question") or "").lower() for s_ in c.setups),
             "closure": r(m["closure"]),
             "closure_after_adding_reveal": r((m["payoffs"] + 1) / (m["setups"] + 1)),
             "max_existing_span": r(max(spans)) if spans else None, "reveal_span": r(new_span),
@@ -485,7 +560,7 @@ def figures(res, pm, T, runtimes, wmap, screen, codings):
     ax.set_xlim(0, lim); ax.set_ylim(0, lim)
     ax.set_xlabel("events, first coder"); ax.set_ylabel("events, second model")
     icc = res["reliability"]["second_model"]["events_icc"]
-    ax.set_title(f"(d) Event counts, two models (ICC {icc:.2f})", loc="left")
+    ax.set_title(f"(d) Model-model agreement, events (ICC {icc:.2f})", loc="left")
     for a in axes.flat:
         a.spines[["top", "right"]].set_visible(False)
         a.grid(True, color="#e6e6e6", lw=0.6)

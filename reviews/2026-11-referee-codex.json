@@ -1,0 +1,188 @@
+{
+  "paper": "Plot Density: Events and Closure in Public Plot Summaries — paper/PAPER.md, December 2026",
+  "central_claims": [
+    "Events are modeled as transitions between story states, and narrative questions as monotone unraised–open–answered processes. Density counts events per summary word or runtime minute; closure is intended to count the fraction of newly opened questions answered.",
+    "Agreement between two language models and a retest is presented as establishing reliable event counting, with weaker reliability for closure.",
+    "Within-work length elasticities, a covariance decomposition, and changes in rankings are used to argue that summary-based density substantially measures editorial word budgets rather than density in the underlying works.",
+    "Near-zero within-medium correlations are used to reject a density–closure trade-off and attribute the pooled negative association to differences between films and serial episodes.",
+    "A proposed Neo/Trinity identification is analyzed by adding an identity question and counting events involving both characters, leading to claims about increased closure and necessary rewriting."
+  ],
+  "contribution": {
+    "verdict": "new result",
+    "what_is_new": "The defensible contribution is a small empirical audit of event counting and summary sensitivity across 77 texts representing 29 works. The within-work length association and source comparisons constitute new dataset-specific evidence. I reproduced every non-metadata results block, checked all 136 numerical bindings, and obtained 9 passing tests. Event density itself and the underlying narrative concepts are established ideas; the categorical presentation adds no demonstrated result. Several stronger interpretations exceed the evidence.",
+    "closest_prior_work": [
+      {
+        "work": "Sims, Park and Bamman (2019), Literary Event Detection",
+        "identifier": "DOI: 10.18653/v1/P19-1353",
+        "how_verified": "Crossref DOI record retrieved with curl; full paper inspected, especially §§4.1 and 6. [ACL paper](https://aclanthology.org/P19-1353.pdf).",
+        "relation": "Direct predecessor: annotates literary events, measures annotator agreement, and calculates events divided by text tokens and its reciprocal as pacing measures. This paper adds summary-source comparisons, multiple media and setup/payoff coding."
+      },
+      {
+        "work": "Carroll (2007), Narrative closure",
+        "identifier": "DOI: 10.1007/s11098-007-9097-9",
+        "how_verified": "Crossref identity verified; publisher abstract and accessible notes inspected. The subscription article body was unavailable. [Publisher record](https://link.springer.com/article/10.1007/s11098-007-9097-9).",
+        "relation": "Supplies the question-answer account underlying closure. An unweighted fraction of coded setups is an additional operational choice, not a result established by Carroll."
+      },
+      {
+        "work": "Klauk, Köppe and Onea (2016), More on narrative closure",
+        "identifier": "DOI: 10.1515/jls-2016-0003",
+        "how_verified": "Crossref identity verified; full publisher text inspected, including §3.2 and definitions D4–D6. [Full text](https://www.degruyterbrill.com/de/document/doi/10.1515/jls-2016-0003/html).",
+        "relation": "Uncited, directly relevant treatment of graded closure, salient questions and dependence on plot descriptions. It identifies conceptual choices that the proposed closure fraction leaves unresolved."
+      },
+      {
+        "work": "Papalampidi, Keller and Lapata (2019), Movie Plot Analysis via Turning Point Identification",
+        "identifier": "DOI: 10.18653/v1/D19-1180",
+        "how_verified": "Crossref identity verified; abstract and full ACL paper inspected. [ACL paper](https://aclanthology.org/D19-1180.pdf).",
+        "relation": "Provides an existing annotated connection between compressed synopses and screenplay scenes. The present paper studies different quantities but does not perform that underlying-work validation."
+      },
+      {
+        "work": "Toubia, Berger and Eliashberg (2021), How quantifying the shape of stories predicts their success",
+        "identifier": "DOI: 10.1073/pnas.2011695118",
+        "how_verified": "Crossref identity verified; published paper inspected, including the semantic-speed definition. [Author-hosted published paper](https://faculty.wharton.upenn.edu/wp-content/uploads/2016/11/How-Quantifying-the-Shapes-of-Stories-Predicts-their-Success.pdf).",
+        "relation": "Measures semantic movement per text segment across media. Relevant to pacing, but less directly equivalent to events per word than Sims et al.'s event ratio."
+      }
+    ],
+    "strongest_feasible_extension": "Run a controlled validation experiment using public LitBank event-annotated passages from Sims et al. Fix an independently adjudicated event inventory compatible with this paper's codebook, produce multiple summaries at randomized word budgets for each passage, and apply the existing coders. Test on held-out works whether summary counts, with and without length adjustment, preserve the independently measured event-density ordering. This would separate editorial compression, annotation error and genuine content differences, turning the current sensitivity audit into a falsifiable measurement study."
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "blocker",
+      "category": "statistics",
+      "location": "paper/PAPER.md:75–77; abstract at line 9; conclusion at line 89",
+      "passage": "Density and closure are not traded off within a medium",
+      "problem": "A central conclusion treats failure to detect an association as evidence that the trade-off is absent. The recorded uncertainty allows substantial negative associations. The near-zero weighted statistic and large permutation p-value do not establish equivalence.",
+      "evidence": "Reproduced simulation/output/results.json: /tradeoff/primary_events_per_min_tv has n=9, rho=0.0924 and CI [-0.7823, 0.7273]; the film result has n=10, rho=-0.2091 and CI [-0.7314, 0.7484]. Per-word intervals likewise extend below -0.67 in every medium. run_all.py:296–341 performs correlation tests, without an equivalence margin or equivalence test.",
+      "repair": "State that no within-medium association was detected and report the intervals beside the estimates. To support absence of a meaningful trade-off, specify an equivalence margin and obtain sufficiently precise estimates.",
+      "confidence": "high"
+    },
+    {
+      "id": "F02",
+      "severity": "major",
+      "category": "correctness",
+      "location": "paper/PAPER.md:25–27",
+      "passage": "Closure is $\\kappa = |\\{q : F_q(S_n) = a\\}| \\, / \\, |\\{q : F_q(S_0) = u,\\ F_q(S_n) \\ge o\\}|$, the share of questions opened within the text that are answered within it.",
+      "problem": "The numerator includes answered inherited questions, while the denominator excludes them. The formula can exceed one and does not implement the stated definition or the analysis.",
+      "evidence": "Line 25 explicitly admits inherited questions with F_q(S_0)=o. Consider one newly opened question and one inherited question, both answered: the printed formula gives 2/1, whereas the intended fraction is 1/1. simulation/pdcore/narrative.py:95–106 correctly computes paid setups divided by locally opened setups and keeps inherited resolutions separate.",
+      "repair": "Require F_q(S_0)=u in the numerator as well. Specify the zero-denominator convention and align the formal question domain with the implemented setup rules.",
+      "confidence": "high"
+    },
+    {
+      "id": "F03",
+      "severity": "major",
+      "category": "statistics",
+      "location": "paper/PAPER.md:59; abstract and conclusion",
+      "passage": "Event counting is therefore a stable instrument at the level of a work.",
+      "problem": "The pooled agreement conceals poor agreement within films. It does not justify a general reliability claim across the studied media or support dependable film rankings.",
+      "evidence": "Running /tmp/plot-density-referee-z5oer9bq/diagnostics.py on the frozen codings gives event-count ICC=0.8628 overall but 0.2097 for the ten films; film event-count Spearman is 0.4798. Film events-per-word ICC is 0.5365, versus the reported pooled 0.9335. The Handmaiden receives 29 versus 45 events from the two coders. These calculations use the manuscript's ICC implementation in simulation/pdcore/stats.py:58–70.",
+      "repair": "Report agreement and absolute discrepancies separately by medium, with uncertainty. Restrict the reliability conclusion accordingly and validate counts against independently annotated events.",
+      "confidence": "high"
+    },
+    {
+      "id": "F04",
+      "severity": "major",
+      "category": "statistics",
+      "location": "paper/PAPER.md:9, 63, 65–67 and 89",
+      "passage": "Summaries rank works by editors' word budgets; density in the works themselves needs scene-level annotation of screenplays or full texts.",
+      "problem": "The observations establish summary sensitivity, but do not identify how much of the ranking reflects editorial budgets versus genuine content differences. In particular, the 77% covariance allocation is neither a regression R-squared nor an estimate of editorial measurement bias. Both ratios also share runtime in their denominator.",
+      "evidence": "simulation/run_all.py:235–246 calculates Cov(log(n/T),log(W/T))/Var(log(n/T))=0.766986. Independent recomputation gives regression R-squared=0.604419. The additive covariance decomposition is algebraically valid and includes covariance; the unsupported step is interpreting its components as editorial versus substantive causes. No underlying-work event inventory is observed anywhere in this analysis.",
+      "repair": "Describe 77% explicitly as a covariance allocation and narrow the conclusion to demonstrated source and length sensitivity. Establish editorial causation and retained work-level information with controlled summary budgets and independent event inventories.",
+      "confidence": "high"
+    },
+    {
+      "id": "F05",
+      "severity": "major",
+      "category": "statistics",
+      "location": "paper/PAPER.md:73; abstract at line 9",
+      "passage": "Across 5 combinations of coder and English source, the densest episode per minute was \"Memories of the Future\" from Attack on Titan, \"eps1.7_wh1ter0se.m4v\" from Mr. Robot, or \"Ozymandias\", 3 different answers.",
+      "problem": "This headline comparison changes the candidate episodes along with the source and coder. Its three winners therefore confound measurement sensitivity with eligibility. The following sentence acknowledges missingness but does not remove the confound.",
+      "evidence": "simulation/run_all.py:281–292 independently selects available episodes for each variant, producing candidate counts 6, 9, 5, 6 and 9. Restricting all five variants to their five common episodes produces two winners: Ozymandias for current/old article texts and Turn, Turn, Turn for episode-table texts. The matched current-versus-2016 screen comparison already saved in results.json has rho=0.9679 and Ozymandias winning both.",
+      "repair": "Use a fixed common cohort for the headline ranking comparison. Report availability-dependent winners separately and preserve the genuine, smaller source effect demonstrated on matched episodes.",
+      "confidence": "high"
+    },
+    {
+      "id": "F06",
+      "severity": "major",
+      "category": "statistics",
+      "location": "paper/PAPER.md:51 and 91",
+      "passage": "Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, giving a precision of 0.98 and a recall of 0.94 against our reading.",
+      "problem": "The manuscript does not disclose that this apparent accuracy check was conducted by another session of the primary model. These are agreement rates with model-generated adjudication, not independently established annotation accuracy.",
+      "evidence": "simulation/data/spotcheck.json:2 identifies the checker as 'paper author (claude-opus-5-5 session, Claude Code)'. The primary coder is also claude-opus-5-5, as stated at paper/PAPER.md:49. run_all.py:396–415 computes precision and recall directly from that session's accepted and missed-event lists.",
+      "repair": "Identify the checker explicitly and label these figures as model-adjudicated estimates. Use blinded human annotation or an appropriate external gold dataset before presenting precision and recall as validity evidence.",
+      "confidence": "high"
+    },
+    {
+      "id": "F07",
+      "severity": "major",
+      "category": "source-support",
+      "location": "paper/PAPER.md:85",
+      "passage": "2 of the 6 setups involve Trinity, including the prophecy that she would fall in love with the One, which pays off in Neo's revival.",
+      "problem": "The claimed prophecy is not one of the six recorded setups. The count of two was produced by a different criterion and cannot support this description of the coded narrative structure.",
+      "evidence": "Decoding simulation/data/coding/claude-opus-5-5__main/en_cur/matrix.json shows no love-prophecy setup. The two setups selected by run_all.py:371–373 are S3, concerning Neo's choice between his life and Morpheus's, and S4, concerning Zion's access codes. Both are selected because their payoff E25, freeing Morpheus, lists Trinity among its agents.",
+      "repair": "Name the two setups actually counted. If the love prophecy is essential to the argument, annotate and adjudicate it explicitly, then recompute all affected setup counts and closure measures.",
+      "confidence": "high"
+    },
+    {
+      "id": "F08",
+      "severity": "major",
+      "category": "novelty",
+      "location": "paper/PAPER.md:35–41",
+      "passage": "@toubia2021 represented texts as paths through a semantic embedding space and defined their speed, volume and circuitousness; their speed is the closest existing quantity to plot density, but it measures distance travelled in embedding space, not counted events.",
+      "problem": "The closest-measure claim overlooks a directly comparable event-density measure in a paper already cited. Sims et al. is presented only as an annotation/detection study, omitting its explicit events-per-token analysis.",
+      "evidence": "Sims, Park and Bamman, DOI 10.18653/v1/P19-1353, §6, p.3630, defines event ratio as the number of realis events normalized by tokens, and its reciprocal as event distance. §4.1 also reports annotator agreement. Crossref identity and the [full ACL paper](https://aclanthology.org/P19-1353.pdf) were inspected.",
+      "repair": "Position Sims et al.'s event ratio as the direct quantitative predecessor, explaining the difference between event triggers and distinct occurrences. Locate novelty in source sensitivity, the cross-medium corpus and joint setup/payoff coding.",
+      "confidence": "high"
+    },
+    {
+      "id": "F09",
+      "severity": "major",
+      "category": "missing-literature",
+      "location": "paper/PAPER.md:25–27 and 39–41",
+      "passage": "Closure as defined here is a count over Carroll's questions.",
+      "problem": "The argument omits directly relevant literature on graded closure and plot-relative question selection. An unweighted fraction over every coded setup requires justification: resolving many minor questions need not compensate for leaving a central question unanswered.",
+      "evidence": "Klauk, Köppe and Onea (2016), DOI 10.1515/jls-2016-0003, explicitly examines graded closure in §3.2 and definitions D4–D6, and distinguishes closure relative to plot descriptions. Crossref identity and [full text](https://www.degruyterbrill.com/de/document/doi/10.1515/jls-2016-0003/html) were inspected. The work is absent from references.yaml. The codebook at simulation/code_events.py:51–57 assigns no salience or hierarchy to questions.",
+      "repair": "Engage this literature and identify the computed fraction as a specific setup-resolution proxy. Justify equal weighting or test a prespecified question-salience alternative against independent closure judgments.",
+      "confidence": "high"
+    },
+    {
+      "id": "F10",
+      "severity": "minor",
+      "category": "correctness",
+      "location": "paper/PAPER.md:77; claims.yaml entry cl-prior",
+      "passage": "Episodes also answered questions opened earlier in their series, a mean of 2.44 per episode against none for films.",
+      "problem": "The recorded quantity counts events that resolve prior questions, not the number of questions answered. One event can answer multiple questions, and the data do not enumerate those questions.",
+      "evidence": "simulation/code_events.py:59 requests event IDs in resolves_prior. simulation/pdcore/narrative.py:109 returns len(c.resolves_prior), and run_all.py:358 averages these event counts. The nine primary episode values are 5, 2, 1, 1, 1, 3, 3, 1 and 5, giving 22/9=2.44 resolution events per episode.",
+      "repair": "Change the unit to events resolving previously opened questions, or annotate individual inherited questions before reporting a question count.",
+      "confidence": "high"
+    },
+    {
+      "id": "F11",
+      "severity": "minor",
+      "category": "citation",
+      "location": "references.yaml:126–135, moretti2011",
+      "passage": "volume: \"68\"",
+      "problem": "The bibliography puts the issue number in the volume field.",
+      "evidence": "curl retrieval of Crossref DOI 10.64590/vko returned container-title 'New Left Review', volume '2', issue '68', pages '80-102', and year 2011. The repository records volume 68 and omits the issue.",
+      "repair": "Record volume 2 and issue 68, or use the journal's accepted issue-only convention without mislabeling 68 as a volume.",
+      "confidence": "high"
+    },
+    {
+      "id": "F12",
+      "severity": "minor",
+      "category": "prose",
+      "location": "paper/PAPER.md:15",
+      "passage": "It defines plot density and closure on a graph model of narrative, codes thirty works from public plot summaries with language models, measures the reliability of the coding, and asks whether the resulting density is a property of the works or of the summaries.",
+      "problem": "This is a roadmap rather than a substantive argument, contrary to the supplied collection standard. It also says thirty works were coded, although the actual coded corpus contains twenty-nine.",
+      "evidence": "brief/standards.md, Writing, explicitly prohibits roadmap paragraphs. simulation/output/results.json distinguishes /corpus/works=30 selected works from /corpus/works_with_text=29 and /primary/n_works=29. paper/PAPER.md:47 explains the excluded Dark episode.",
+      "repair": "Replace the roadmap with the substantive measurement question, and consistently distinguish thirty selected works from twenty-nine coded works.",
+      "confidence": "high"
+    }
+  ],
+  "checks_not_done": [
+    "The paid language-model annotation calls were not rerun or independently verified with the provider; reproduction covered the frozen responses, recorded hashes and analysis.",
+    "All 77 summaries were not independently annotated, and the original films, episodes and complete prose works were not inspected to establish event-level ground truth.",
+    "Every runtime and Wikipedia revision was not independently refetched. The cited guideline revisions and the Matrix revision were checked.",
+    "Full-text support was not established for every reference. In particular, the Carroll article body was inaccessible, and the Genette and Mac Lane books and the complete Trabasso, Barthes and Moretti texts were not inspected.",
+    "Self-reference screening covered the supplied corpus titles, slugs and repository text; sibling manuscripts were not opened, as required."
+  ]
+}

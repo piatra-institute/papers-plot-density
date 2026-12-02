@@ -1,6 +1,6 @@
 schema: 1
-coverage: pending
-reviewed_manuscript_sha256: null
+coverage: reviewed
+reviewed_manuscript_sha256: f54a023f225cd7271787bd8df09e7c265b3278417b02543a015df18b708a6571
 claims:
 - id: abs-texts
   kind: computation
@@ -24,7 +24,7 @@ claims:
     conditions: works with at least one fetched plot text
 - id: abs-rel-second_model-events_icc
   kind: computation
-  passage: Event counts were reliable (intraclass correlation 0.86 between models, 0.87 on retest); closure was less so (0.69 and 0.82).
+  passage: Event counts agreed between models overall (intraclass correlation 0.86) and for episodes and prose, but poorly within films (0.21); closure agreed less (0.69).
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -32,21 +32,21 @@ claims:
     reported: '0.86'
     decimals: 2
     units: ICC(2,1)
-    conditions: same texts, primary versus second model or primary retest
-- id: abs-rel-retest-events_icc
+    conditions: same texts, primary versus second model
+- id: abs-rel-film-events_icc
   kind: computation
-  passage: Event counts were reliable (intraclass correlation 0.86 between models, 0.87 on retest); closure was less so (0.69 and 0.82).
+  passage: Event counts agreed between models overall (intraclass correlation 0.86) and for episodes and prose, but poorly within films (0.21); closure agreed less (0.69).
   evidence:
     file: simulation/output/results.json
     run_id: analysis
-    pointer: /reliability/retest/events_icc
-    reported: '0.87'
+    pointer: /reliability/second_model/by_medium/film/events_icc
+    reported: '0.21'
     decimals: 2
     units: ICC(2,1)
-    conditions: same texts, primary versus second model or primary retest
+    conditions: same texts, primary versus second model
 - id: abs-rel-second_model-closure_icc
   kind: computation
-  passage: Event counts were reliable (intraclass correlation 0.86 between models, 0.87 on retest); closure was less so (0.69 and 0.82).
+  passage: Event counts agreed between models overall (intraclass correlation 0.86) and for episodes and prose, but poorly within films (0.21); closure agreed less (0.69).
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -54,18 +54,7 @@ claims:
     reported: '0.69'
     decimals: 2
     units: ICC(2,1)
-    conditions: same texts, primary versus second model or primary retest
-- id: abs-rel-retest-closure_icc
-  kind: computation
-  passage: Event counts were reliable (intraclass correlation 0.86 between models, 0.87 on retest); closure was less so (0.69 and 0.82).
-  evidence:
-    file: simulation/output/results.json
-    run_id: analysis
-    pointer: /reliability/retest/closure_icc
-    reported: '0.82'
-    decimals: 2
-    units: ICC(2,1)
-    conditions: same texts, primary versus second model or primary retest
+    conditions: same texts, primary versus second model
 - id: abs-elasticity
   kind: computation
   passage: Event counts grew with summary length, with an elasticity of 0.54 across different English summaries of the same work.
@@ -79,7 +68,7 @@ claims:
     conditions: within-work, English texts, primary coder
 - id: abs-variance
   kind: computation
-  passage: For screen works, summary words per minute of runtime accounted for 77% of the variance of log events per minute, and the densest episode changed with source and coder, giving 3 different answers across 5 variants.
+  passage: For screen works, a covariance allocation assigns 77% of the variance of log events per minute to summary words per minute, and on a fixed cohort of 5 episodes the densest episode depended on the source.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -89,29 +78,19 @@ claims:
     decimals: 0
     units: percent of variance
     conditions: 19 screen works, primary coder
-- id: abs-winners
+- id: abs-cohort
   kind: computation
-  passage: For screen works, summary words per minute of runtime accounted for 77% of the variance of log events per minute, and the densest episode changed with source and coder, giving 3 different answers across 5 variants.
+  passage: For screen works, a covariance allocation assigns 77% of the variance of log events per minute to summary words per minute, and on a fixed cohort of 5 episodes the densest episode depended on the source.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
-    pointer: /stability/tv_distinct_winners
-    reported: '3'
-    units: episodes
-    conditions: coder by English source variants
-- id: abs-variants
-  kind: computation
-  passage: For screen works, summary words per minute of runtime accounted for 77% of the variance of log events per minute, and the densest episode changed with source and coder, giving 3 different answers across 5 variants.
-  evidence:
-    file: simulation/output/results.json
-    run_id: analysis
-    pointer: /stability/tv_variants
+    pointer: /stability/tv_common_cohort/n
     reported: '5'
-    units: variants
-    conditions: coder by English source combinations with at least three episodes
+    units: episodes
+    conditions: episodes with texts in every coder-by-English-source combination
 - id: abs-strat
   kind: computation
-  passage: Density and closure showed no association within medium (weighted Spearman 0.00); the negative association across screen works came from serial episodes (mean closure 0.55) versus films (0.87).
+  passage: No within-medium association between density and closure was detected (weighted Spearman 0.00, 95% interval $-0.40$ to 0.41), too wide to exclude a trade-off.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -120,31 +99,31 @@ claims:
     decimals: 2
     units: Spearman rho
     conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
-- id: abs-tv-closure
+- id: abs-strat-lo
   kind: computation
-  passage: Density and closure showed no association within medium (weighted Spearman 0.00); the negative association across screen works came from serial episodes (mean closure 0.55) versus films (0.87).
+  passage: No within-medium association between density and closure was detected (weighted Spearman 0.00, 95% interval $-0.40$ to 0.41), too wide to exclude a trade-off.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
-    pointer: /closure_by_medium/tv_mean
-    reported: '0.55'
+    pointer: /tradeoff/stratified_events_per_100_words/ci95/0
+    reported: '-0.40'
     decimals: 2
-    units: closure share
-    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
-- id: abs-film-closure
+    units: Spearman rho
+    conditions: stratified bootstrap, 5000 resamples
+- id: abs-strat-hi
   kind: computation
-  passage: Density and closure showed no association within medium (weighted Spearman 0.00); the negative association across screen works came from serial episodes (mean closure 0.55) versus films (0.87).
+  passage: No within-medium association between density and closure was detected (weighted Spearman 0.00, 95% interval $-0.40$ to 0.41), too wide to exclude a trade-off.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
-    pointer: /closure_by_medium/film_mean
-    reported: '0.87'
+    pointer: /tradeoff/stratified_events_per_100_words/ci95/1
+    reported: '0.41'
     decimals: 2
-    units: closure share
-    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+    units: Spearman rho
+    conditions: stratified bootstrap, 5000 resamples
 - id: abs-joint
   kind: computation
-  passage: Identifying Neo with Trinity in The Matrix would add one late-closing question and require rewriting 8 of the 9 summary events involving Trinity.
+  passage: Identifying Neo with Trinity in The Matrix adds one late-closing question; 8 of Trinity's 9 coded events also involve Neo, and whether each must change depends on the scene.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -154,7 +133,7 @@ claims:
     conditions: The Matrix, current English section, primary coder
 - id: abs-trinity
   kind: computation
-  passage: Identifying Neo with Trinity in The Matrix would add one late-closing question and require rewriting 8 of the 9 summary events involving Trinity.
+  passage: Identifying Neo with Trinity in The Matrix adds one late-closing question; 8 of Trinity's 9 coded events also involve Neo, and whether each must change depends on the scene.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -164,15 +143,15 @@ claims:
     conditions: The Matrix, current English section, primary coder
 - id: abs-interp
   kind: interpretation
-  passage: Summaries rank works by editors' word budgets; density in the works themselves needs scene-level annotation of screenplays or full texts.
-  rationale: Summarizes the length, runtime and source-stability results; the remedy is a methodological recommendation, not a tested result.
+  passage: Summary-based density is sensitive to summary length and source; separating editorial compression from differences between works needs independent event inventories.
+  rationale: Summarizes the length, runtime and source results; the remedy is a methodological requirement, not a tested result.
 - id: abs-def
   kind: definition
-  passage: A narrative is a sequence of events generating a path category on story states; each setup opens a question whose status is a functor to the order unraised, open, answered; closure is the share of opened questions answered within the work.
+  passage: A narrative is a sequence of events generating a path category on story states; each setup opens a question whose status is a functor to the order unraised, open, answered; closure is the share of locally opened questions answered within the text.
   rationale: Compressed statement of the definitions section.
 - id: abs-neo-question
   kind: interpretation
-  passage: Identifying Neo with Trinity in The Matrix would add one late-closing question and require rewriting 8 of the 9 summary events involving Trinity.
+  passage: Identifying Neo with Trinity in The Matrix adds one late-closing question; 8 of Trinity's 9 coded events also involve Neo, and whether each must change depends on the scene.
   rationale: The one added question is the concealed identity; see the rewrite section.
 - id: bb-words-cur
   kind: computation
@@ -236,8 +215,8 @@ claims:
     conditions: primary coder, episode table
 - id: design-overview
   kind: interpretation
-  passage: 'A measurement needs three things: a definition of what is counted, an instrument that counts it reliably, and evidence that the count reflects the work. This paper supplies the first two and tests the third. It defines plot density and closure on a graph model of narrative, codes thirty works from public plot summaries with language models, measures the reliability of the coding, and asks whether the resulting density is a property of the works or of the summaries. It then tests a specific conjecture, that dense plots leave more setups unresolved, and analyses one proposed rewrite of The Matrix as a graph operation.'
-  rationale: 'States the paper''s design: definitions, instrument and test of validity. The number words are structural.'
+  passage: A count of events measures a work only if it survives a change of summary. Wikipedia keeps summaries of the same work at different lengths, in different revisions and in different languages, so the condition can be tested directly, together with the reliability of the coders who do the counting and the conjecture that dense plots leave more setups unresolved.
+  rationale: States the validity condition the paper tests.
 - id: def-events
   kind: definition
   passage: 'A summary narrates events $e_1, \dots, e_n$ in its own order. Let $S_0$ be the story state before the first narrated event and $S_i$ the state after $e_i$. Each event is an arrow $e_i : S_{i-1} \to S_i$ of a directed graph $G$ whose vertices are the states. The free category on $G$ has the states as objects and the finite paths of events as arrows, with concatenation as composition and empty paths as identities [@maclane1978]. For a linear sequence of events this category is thin: between $S_i$ and $S_j$ there is exactly one arrow when $i \le j$ and none otherwise, so it is the total order on $\{0, \dots, n\}$. An event, for counting, is a narrated occurrence that changes the story world: an action with an outcome, a decision acted on or announced, a revelation that changes what a character or the reader knows, or a change of relationship, possession, physical state or life. Standing descriptions, traits, commentary and backstory reported as background are not events.'
@@ -252,7 +231,7 @@ claims:
   rationale: Defines question status as a functor to a three-element order; monotone maps between orders are functors.
 - id: def-measures
   kind: definition
-  passage: 'Plot density per unit of text is $n/W$, events per word of summary, reported per 100 words. Plot density per unit of time is $n/T$, where $T$ is the runtime in minutes, the duration of the telling in Genette''s terms and not the time span of the story world [@genette1980]. Closure is $\kappa = |\{q : F_q(S_n) = a\}| \, / \, |\{q : F_q(S_0) = u,\ F_q(S_n) \ge o\}|$, the share of questions opened within the text that are answered within it. A setup with no payoff corresponds to what the conversation that prompted this study called an unfixed morphism.'
+  passage: 'Plot density per unit of text is $n/W$, events per word of summary, reported per 100 words. Plot density per unit of time is $n/T$, where $T$ is the runtime in minutes, the duration of the telling in Genette''s terms and not the time span of the story world [@genette1980]. Let $\mathcal{Q} = \{q : F_q(S_0) = u,\ F_q(S_n) \ge o\}$ be the questions opened within the text. Closure is $\kappa = |\{q \in \mathcal{Q} : F_q(S_n) = a\}| \, / \, |\mathcal{Q}|$, the share of locally opened questions answered within the text; it is undefined when $\mathcal{Q}$ is empty, and such texts are left out of closure analyses. Inherited questions are excluded from both numerator and denominator and are counted separately through the events that resolve them. In the coding, $\mathcal{Q}$ is the list of setups a coder returns, a question is answered when the coder names a later paying-off event, and a payoff placed before its setup is treated as open. A setup with no payoff corresponds to what the conversation that prompted this study called an unfixed morphism.'
   rationale: Defines density per text and per runtime and closure.
 - id: def-commute
   kind: interpretation
@@ -269,8 +248,8 @@ claims:
     citation_id: wpfilm2026
     locator: section Plot (revision 1387086544)
     depth: fulltext
-    verified: false
-    verification_note: Read the Plot section of the guideline through the MediaWiki API on 2 December 2026.
+    verified: true
+    verification_note: 'Read the Plot section of the guideline through the MediaWiki API on 2 December 2026. Independent check (gpt-6-astra, 2026-12-02, fulltext): Retrieved revision 1387086544 through the MediaWiki API and read its Plot section. It recommends 400–700 words, with exceptions for unusual or complicated structures. [Frozen guideline](https://en.wikipedia.org/w/index.php?oldid=1387086544).'
     quote: Plot summaries for feature films should be between 400 and 700 words.
 - id: src-wptv
   kind: source
@@ -279,8 +258,8 @@ claims:
     citation_id: wptv2026
     locator: section Plot section length (revision 1386000484)
     depth: fulltext
-    verified: false
-    verification_note: Read the Plot section length section through the MediaWiki API on 2 December 2026.
+    verified: true
+    verification_note: 'Read the Plot section length section through the MediaWiki API on 2 December 2026. Independent check (gpt-6-astra, 2026-12-02, fulltext): Retrieved revision 1386000484 through the MediaWiki API and read Plot section length. It specifies at most 400 words for episode articles and 200 per episode in tables. [Frozen guideline](https://en.wikipedia.org/w/index.php?oldid=1386000484).'
     quote: Episode articles should have a prose plot summary of no more than 400 words.
 - id: src-reagan
   kind: source
@@ -289,8 +268,8 @@ claims:
     citation_id: reagan2016
     locator: abstract
     depth: abstract
-    verified: false
-    verification_note: 'Abstract read via OpenAlex: six core emotional arcs from 1,327 Gutenberg stories.'
+    verified: true
+    verification_note: 'Abstract read via OpenAlex: six core emotional arcs from 1,327 Gutenberg stories. Independent check (gpt-6-astra, 2026-12-02, abstract): The publisher abstract describes classifying Project Gutenberg fiction and finding six core emotional arcs. [Publisher article](https://link.springer.com/article/10.1140/epjds/s13688-016-0093-1).'
 - id: src-boyd
   kind: source
   passage: '@boyd2020 measured staging, plot progression and cognitive tension with word categories across tens of thousands of narratives.'
@@ -298,17 +277,17 @@ claims:
     citation_id: boyd2020
     locator: abstract
     depth: abstract
-    verified: false
-    verification_note: 'Abstract read via OpenAlex: staging, plot progression and cognitive tension across about 40,000 traditional narratives.'
+    verified: true
+    verification_note: 'Abstract read via OpenAlex: staging, plot progression and cognitive tension across about 40,000 traditional narratives. Independent check (gpt-6-astra, 2026-12-02, fulltext): Read the abstract and Text analytic approach section through Europe PMC full-text XML. These support the corpus scale, three processes, and function/cognitive-word categories. [Full text](https://europepmc.org/articles/PMC7413736).'
 - id: src-toubia
   kind: source
-  passage: '@toubia2021 represented texts as paths through a semantic embedding space and defined their speed, volume and circuitousness; their speed is the closest existing quantity to plot density, but it measures distance travelled in embedding space, not counted events.'
+  passage: '@toubia2021 represented texts as paths through a semantic embedding space and measured how fast and how far those paths move, a related notion of pace that does not count events.'
   evidence:
     citation_id: toubia2021
     locator: abstract
     depth: abstract
-    verified: false
-    verification_note: 'Abstract read via OpenAlex: texts as paths in a semantic space; measures of the path; movies, TV shows and papers. The names speed, volume and circuitousness are from the paper''s framing; the abstract describes features of the semantic path.'
+    verified: true
+    verification_note: 'Abstract read via OpenAlex: texts as paths in a semantic space; measures of the path; movies, TV shows and papers. The names speed, volume and circuitousness are from the paper''s framing; the abstract describes features of the semantic path. Independent check (gpt-6-astra, 2026-12-02, fulltext): Read Measures on pp. 1–2 of the author-hosted published paper. Text windows become embedding-space points; speed measures distance between successive points. [Published paper](https://faculty.wharton.upenn.edu/wp-content/uploads/2016/11/How-Quantifying-the-Shapes-of-Stories-Predicts-their-Success.pdf).'
 - id: src-wang
   kind: source
   passage: '@wang2023 treated pacing in story generation as the concreteness of outline events, which is the granularity problem that a summary''s word budget introduces.'
@@ -316,26 +295,55 @@ claims:
     citation_id: wang2023
     locator: abstract
     depth: abstract
-    verified: false
-    verification_note: 'Abstract read via OpenAlex: a concreteness evaluator controls pacing in outline generation.'
+    verified: true
+    verification_note: 'Abstract read via OpenAlex: a concreteness evaluator controls pacing in outline generation. Independent check (gpt-6-astra, 2026-12-02, abstract): The ACL abstract describes controlling outline pacing through an event-concreteness evaluator. The connection to summary budgets is the manuscript''s interpretation. [ACL abstract](https://aclanthology.org/2023.findings-emnlp.723/).'
 - id: src-labatut
   kind: source
-  passage: Graph methods in the field are mostly character networks, in which vertices are characters and edges are interactions [@moretti2011;
+  passage: Character networks, in which vertices are characters and edges are interactions, are one graph approach to fiction [@moretti2011];
   evidence:
     citation_id: labatut2019
-    locator: abstract
-    depth: abstract
-    verified: false
-    verification_note: 'Abstract read via OpenAlex: character networks with characters as vertices and interactions as edges. Moretti 2011 identity only.'
+    locator: author preprint arXiv:1907.02704v1, introduction, p. 5; abstract
+    depth: fulltext
+    verified: true
+    verification_note: "Abstract read via OpenAlex; introduction of the author preprint read (p. 5), which excludes non-character graphs such as scene transition and narrative structure graphs from the review. The journal version was not compared page by page; the quote omits two bracketed reference numbers. Moretti 2011 identity only. Independent check (gpt-6-astra, 2026-12-02, fulltext): Judged afresh. Checked journal identity through Crossref, then read the author preprint's abstract and introduction, especially §1.3, p. 5. They support the character-network definition and explicitly exclude scene-transition and narrative-structure graphs from the survey. The recorded quotation matches after omitting the two disclosed citation numbers. The journal full text was not compared. [Author preprint](https://arxiv.org/pdf/1907.02704v1)."
+    quote: Note that certain authors extract other types of graphs (non-character-based) from works of fiction, such as scene transition graphs, or narrative structure graphs, but we do not include them in this review.
 - id: src-sims
   kind: source
-  passage: '@sims2019 annotated events depicted as taking place in novels, with a best detector at an F1 of 73.9.'
+  passage: '@sims2019 annotated realis events in novels, with inter-annotator agreement of 82.1 F-score and a best detector at an F1 of 73.9.'
   evidence:
     citation_id: sims2019
+    locator: section 4.1, p. 3627; abstract
+    depth: fulltext
+    verified: true
+    verification_note: 'Full ACL PDF read (aclanthology.org/P19-1353): agreement on a five-text double annotation in section 4.1; best detector F1 73.9 in the abstract. Independent check (gpt-6-astra, 2026-12-02, fulltext): Read §4.1, p. 3627, confirming annotation agreement of 82.1 F-score, and the abstract/results confirming the best detector''s 73.9 F1. [ACL paper](https://aclanthology.org/P19-1353.pdf).'
+    quote: We find the agreement rate to be high (82.1 F-score for event identification and a chance-corrected Cohen's kappa of 0.813).
+- id: src-sims-ratio
+  kind: source
+  passage: 'They also computed the direct predecessor of the density used here: an event ratio, the number of realis events normalized by the number of tokens, and its reciprocal, the event distance, as a measure of pacing [@sims2019, p. 3630].'
+  evidence:
+    citation_id: sims2019
+    locator: section 6, p. 3630
+    depth: fulltext
+    verified: true
+    verification_note: 'Full ACL PDF read: section 6 defines the event ratio and event distance; Table 4 reports them by prestige and popularity. Independent check (gpt-6-astra, 2026-12-02, fulltext): Read §6, p. 3630, and Table 4. They define realis-event tokens divided by tokens and its reciprocal as event distance. [ACL paper](https://aclanthology.org/P19-1353.pdf).'
+    quote: we simply calculate the average event ratio in each novel (the number of realis events normalized by the number of tokens)
+- id: src-klauk
+  kind: source
+  passage: '@klauk2016 reconstructed that account around the presiding macro questions of a plot and asked whether closure is a property of narratives or of plots and whether it comes in grades.'
+  evidence:
+    citation_id: klauk2016
     locator: abstract
     depth: abstract
-    verified: false
-    verification_note: 'Abstract read via OpenAlex: dataset of literary events; best model F1 73.9.'
+    verified: true
+    verification_note: 'Crossref identity checked; abstract read via OpenAlex and Semantic Scholar (presiding macro questions; closure of narratives or plots; whether closure comes in grades). The full text was not retrievable from this session. Independent check (gpt-6-astra, 2026-12-02, fulltext): Checked the new reference against Crossref using curl: authors, title, year, journal, volume, issue and pages match. Read the abstract and §3.2, including D4–D6, supporting the discussion of presiding questions, graded closure and plot-relative closure. [Publisher full text](https://www.degruyterbrill.com/document/doi/10.1515/jls-2016-0003/html).'
+- id: sims-unit
+  kind: interpretation
+  passage: Their unit is an event-trigger token in the full text of a novel; the unit here is a distinct state-changing occurrence in a summary, so the two ratios differ in both numerator and denominator.
+  rationale: Contrasts Sims et al.'s token-level trigger count with this paper's occurrence count in summaries.
+- id: closure-proxy
+  kind: interpretation
+  passage: 'The fraction $\kappa$ is a setup-resolution proxy for this concept: it weights every coded setup equally, so answering many minor questions can offset leaving the central one open. A salience-weighted closure would need independent judgments of which questions preside, which this study does not have.'
+  rationale: Equal weighting is a stated limitation; a salience test would need independent judgments.
 - id: src-papalampidi
   kind: source
   passage: '@papalampidi2019 annotated turning points in film synopses and projected them onto screenplay scenes, and @bamman2013 built a model of film characters on Wikipedia plot summaries, which established those summaries as a research corpus.'
@@ -343,8 +351,8 @@ claims:
     citation_id: papalampidi2019
     locator: abstract
     depth: abstract
-    verified: false
-    verification_note: Abstract read via OpenAlex for the turning-point part. The Bamman et al. clause rests on the ACL Anthology record (identity) and is not verified here.
+    verified: true
+    verification_note: "Abstract read via OpenAlex for the turning-point part. The Bamman et al. clause rests on the ACL Anthology record (identity) and is not verified here. Independent check (gpt-6-astra, 2026-12-02, abstract): Papalampidi's abstract explicitly describes synopsis turning-point annotation and projection onto screenplay scenes. Separately checked Bamman's abstract and §2.1 to verify the combined passage's Wikipedia-corpus clause. [Papalampidi abstract](https://aclanthology.org/D19-1180/); [Bamman full text](https://aclanthology.org/P13-1035.pdf)."
 - id: src-ahuja
   kind: source
   passage: A related computational task is plot-hole detection, which @ahuja2025 benchmarked for language models; a plot hole is an inconsistency in a story's world, and an unanswered question is a different object.
@@ -352,12 +360,12 @@ claims:
     citation_id: ahuja2025
     locator: abstract
     depth: abstract
-    verified: false
-    verification_note: 'Abstract read via Semantic Scholar: plot holes as inconsistencies in a story''s internal logic; FlawedFictions benchmark.'
+    verified: true
+    verification_note: 'Abstract read via Semantic Scholar: plot holes as inconsistencies in a story''s internal logic; FlawedFictions benchmark. Independent check (gpt-6-astra, 2026-12-02, abstract): Read the arXiv abstract, which introduces the FlawedFictions benchmark and defines plot holes through violations of internal story logic. This supports the benchmark claim and the distinction from merely unanswered questions. [Author abstract](https://arxiv.org/abs/2504.11900).'
 - id: novelty
   kind: interpretation
-  passage: 'We have not found prior work that counts events and setup-payoff closure across television, film and prose from public summaries, measures the reliability of that coding, or tests whether summary-based density survives a change of summary. Those three steps are what this paper adds. It does not add a new formalism: the definitions above restate causal networks and erotetic closure in categorical form.'
-  rationale: Novelty is claimed against the verified works above after Crossref, arXiv and OpenAlex checks; three steps are listed.
+  passage: 'Relative to the event ratio of @sims2019, this paper adds three things: a test of whether summary-based density survives a change of summary (length, revision and language), a corpus spanning television, film and prose, and joint coding of events with setups and payoffs, with reliability reported by medium. It does not add a new formalism: the definitions above restate causal networks and erotetic closure in categorical form.'
+  rationale: Novelty located against Sims et al.'s event ratio, read in full.
 - id: src-gilardi
   kind: source
   passage: Language-model annotation has outperformed crowd workers on several classification tasks [@gilardi2023], and the present results show that its reliability differs between tasks applied to the same texts.
@@ -365,11 +373,11 @@ claims:
     citation_id: gilardi2023
     locator: abstract
     depth: abstract
-    verified: false
-    verification_note: 'Abstract read via OpenAlex: zero-shot ChatGPT exceeded crowd workers on relevance, stance, topic and frame tasks.'
+    verified: true
+    verification_note: 'Abstract read via OpenAlex: zero-shot ChatGPT exceeded crowd workers on relevance, stance, topic and frame tasks. Independent check (gpt-6-astra, 2026-12-02, fulltext): Read the published abstract and Results section. They report ChatGPT outperforming crowd workers on several classification tasks. The sentence''s final clause concerns this manuscript''s own results. [Published article](https://www.pnas.org/doi/10.1073/pnas.2305016120).'
 - id: design-works
   kind: definition
-  passage: 'The thirty works are those discussed in the conversation that prompted this study: ten television episodes, ten films and ten works of prose fiction, from "Ozymandias" and Primer to The Man Without Qualities and Borges''s "The Garden of Forking Paths". They were chosen as candidates for plot density, so the sample is purposive and the results describe these works.'
+  passage: 'The thirty selected works are those discussed in the conversation that prompted this study: ten television episodes, ten films and ten works of prose fiction, from "Ozymandias" and Primer to The Man Without Qualities and Borges''s "The Garden of Forking Paths". They were chosen as candidates for plot density, so the sample is purposive and the results describe these works.'
   rationale: Sample definition; the list is in simulation/works.json.
 - id: design-texts
   kind: definition
@@ -427,7 +435,7 @@ claims:
     conditions: source de_cur
 - id: english-works
   kind: computation
-  passage: The Dark episode "Between the Time" has no English plot text, so the English analysis covers 29 works.
+  passage: The Dark episode "Between the Time" has no English plot text, and its German episode summary was not fetched, so 29 of the thirty selected works were coded.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -521,7 +529,7 @@ claims:
     conditions: all coders and passes
 - id: spot-works
   kind: computation
-  passage: We read 2 primary codings event by event against their texts, "Ozymandias" and The Matrix.
+  passage: The author, a separate session of `claude-opus-5-5`, the same model as the primary coder, read 2 primary codings event by event against their texts, "Ozymandias" and The Matrix.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -531,7 +539,7 @@ claims:
     conditions: author spot-check
 - id: spot-events_checked
   kind: computation
-  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, giving a precision of 0.98 and a recall of 0.94 against our reading.
+  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, a model-adjudicated precision of 0.98 and recall of 0.94.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -541,7 +549,7 @@ claims:
     conditions: author spot-check of two primary codings
 - id: spot-events_rejected
   kind: computation
-  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, giving a precision of 0.98 and a recall of 0.94 against our reading.
+  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, a model-adjudicated precision of 0.98 and recall of 0.94.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -551,7 +559,7 @@ claims:
     conditions: author spot-check of two primary codings
 - id: spot-events_missed
   kind: computation
-  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, giving a precision of 0.98 and a recall of 0.94 against our reading.
+  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, a model-adjudicated precision of 0.98 and recall of 0.94.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -561,7 +569,7 @@ claims:
     conditions: author spot-check of two primary codings
 - id: spot-event_precision
   kind: computation
-  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, giving a precision of 0.98 and a recall of 0.94 against our reading.
+  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, a model-adjudicated precision of 0.98 and recall of 0.94.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -572,7 +580,7 @@ claims:
     conditions: author spot-check of two primary codings
 - id: spot-event_recall
   kind: computation
-  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, giving a precision of 0.98 and a recall of 0.94 against our reading.
+  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, a model-adjudicated precision of 0.98 and recall of 0.94.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -699,6 +707,215 @@ claims:
     decimals: 2
     units: closure share
     conditions: mean absolute difference per text
+- id: rel-med-tv-events_icc
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/tv/events_icc
+    reported: '0.93'
+    decimals: 2
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-med-tv-events_icc_ci95-0
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/tv/events_icc_ci95/0
+    reported: '0.84'
+    decimals: 2
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-med-tv-events_icc_ci95-1
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/tv/events_icc_ci95/1
+    reported: '0.98'
+    decimals: 2
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-med-tv-n_texts
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/tv/n_texts
+    reported: '15'
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-med-prose-events_icc
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/prose/events_icc
+    reported: '0.86'
+    decimals: 2
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-med-prose-events_icc_ci95-0
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/prose/events_icc_ci95/0
+    reported: '0.72'
+    decimals: 2
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-med-prose-events_icc_ci95-1
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/prose/events_icc_ci95/1
+    reported: '0.93'
+    decimals: 2
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-med-prose-n_texts
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/prose/n_texts
+    reported: '10'
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-med-film-events_icc
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/film/events_icc
+    reported: '0.21'
+    decimals: 2
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-med-film-events_icc_ci95-0
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/film/events_icc_ci95/0
+    reported: '-0.06'
+    decimals: 2
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-med-film-events_icc_ci95-1
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/film/events_icc_ci95/1
+    reported: '0.50'
+    decimals: 2
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-med-film-n_texts
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/film/n_texts
+    reported: '10'
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-med-film-events_mean_abs_diff
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/film/events_mean_abs_diff
+    reported: '7.3'
+    decimals: 1
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-med-film-events_max_abs_diff
+  kind: computation
+  passage: The intraclass correlation for event counts was 0.93 (95% bootstrap interval 0.84 to 0.98) on 15 television texts and 0.86 (0.72 to 0.93) on 10 prose texts, but 0.21 ($-0.06$ to 0.50) on 10 films, where the coders differed by a mean of 7.3 events and at most 16.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/film/events_max_abs_diff
+    reported: '16'
+    units: ICC(2,1), texts or events
+    conditions: second model versus primary, by medium; percentile bootstrap over texts
+- id: rel-film-dens-density_icc
+  kind: computation
+  passage: For films, events per 100 words agreed at 0.54 (0.15 to 0.78).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/film/density_icc
+    reported: '0.54'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: films, events per 100 words
+- id: rel-film-dens-0
+  kind: computation
+  passage: For films, events per 100 words agreed at 0.54 (0.15 to 0.78).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/film/density_icc_ci95/0
+    reported: '0.15'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: films, events per 100 words
+- id: rel-film-dens-1
+  kind: computation
+  passage: For films, events per 100 words agreed at 0.54 (0.15 to 0.78).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/by_medium/film/density_icc_ci95/1
+    reported: '0.78'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: films, events per 100 words
+- id: rel-closure-ci-0
+  kind: computation
+  passage: Closure agreement had a pooled interval of 0.35 to 0.87, and depends on the coder's judgment of what counts as an opened question.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/closure_icc_ci95/0
+    reported: '0.35'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: pooled closure, bootstrap
+- id: rel-closure-ci-1
+  kind: computation
+  passage: Closure agreement had a pooled interval of 0.35 to 0.87, and depends on the coder's judgment of what counts as an opened question.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/closure_icc_ci95/1
+    reported: '0.87'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: pooled closure, bootstrap
+- id: rel-interp
+  kind: interpretation
+  passage: Film summaries have similar lengths, so their event counts vary little between works and coder differences of a few events reorder them. Event counts from these coders are reproducible for the television and prose texts here; film rankings by event count are not.
+  rationale: Restricts the reliability claim to media where agreement is high.
 - id: rel-retest-ev
   kind: computation
   passage: The retest of the primary model on ten works gave 0.87 for events and 0.82 for closure.
@@ -974,7 +1191,7 @@ claims:
     conditions: films
 - id: sd-share
   kind: computation
-  passage: Using the identity $\log(n/T) = \log(n/W) + \log(W/T)$, the covariance of log density with log words per minute accounts for 77% of its variance, and events per word for the remaining 23%.
+  passage: Using the identity $\log(n/T) = \log(n/W) + \log(W/T)$, a covariance allocation assigns 77% of the variance of log density to log words per minute and the remaining 23% to log events per word.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -986,7 +1203,7 @@ claims:
     conditions: covariance decomposition of log density
 - id: sd-share2
   kind: computation
-  passage: Using the identity $\log(n/T) = \log(n/W) + \log(W/T)$, the covariance of log density with log words per minute accounts for 77% of its variance, and events per word for the remaining 23%.
+  passage: Using the identity $\log(n/T) = \log(n/W) + \log(W/T)$, a covariance allocation assigns 77% of the variance of log density to log words per minute and the remaining 23% to log events per word.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -996,6 +1213,17 @@ claims:
     decimals: 0
     units: percent of variance
     conditions: covariance decomposition of log density
+- id: sd-r2
+  kind: computation
+  passage: The allocation is algebraic and includes the covariance between the two terms; the share of variance explained by regressing log density on log words per minute is 0.60.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/r_squared_log_density_on_log_words_per_min
+    reported: '0.60'
+    decimals: 2
+    units: R-squared
+    conditions: OLS of log density on log words per minute
 - id: sd-rho-w
   kind: computation
   passage: The rank correlation of density with words per minute was 0.80, and with the reciprocal of runtime 0.84.
@@ -1020,7 +1248,7 @@ claims:
     conditions: screen works
 - id: sd-aot-rt
   kind: computation
-  passage: Short episodes rank as dense largely because the summary of an episode of 23 minutes and the summary of a film of 148 minutes are allowed comparable numbers of words.
+  passage: Short episodes rank as dense in part because the summary of an episode of 23 minutes and the summary of a film of 148 minutes are allowed comparable numbers of words.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1030,7 +1258,7 @@ claims:
     conditions: Attack on Titan episode, nominal season-4 length
 - id: sd-inc-rt
   kind: computation
-  passage: Short episodes rank as dense largely because the summary of an episode of 23 minutes and the summary of a film of 148 minutes are allowed comparable numbers of words.
+  passage: Short episodes rank as dense in part because the summary of an episode of 23 minutes and the summary of a film of 148 minutes are allowed comparable numbers of words.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1159,9 +1387,19 @@ claims:
   kind: interpretation
   passage: The film ranked densest per minute was Coherence by the English section and Predestination by the German one.
   rationale: Read from /stability/en_cur_vs_de_cur/top_work in the recorded results.
+- id: st-cohort
+  kind: computation
+  passage: 'On the 5 episodes with texts in all 5 combinations of coder and English source, "Ozymandias" was densest per minute in the current article texts under both coders and in the 2016 texts, which only the primary coder coded, and "Turn, Turn, Turn" from Agents of S.H.I.E.L.D. in the episode-table texts under both coders: 2 winners, which differ by source and not by coder.'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/tv_common_cohort/n
+    reported: '5'
+    units: episodes
+    conditions: fixed common cohort
 - id: st-variants
   kind: computation
-  passage: Across 5 combinations of coder and English source, the densest episode per minute was "Memories of the Future" from Attack on Titan, "eps1.7_wh1ter0se.m4v" from Mr. Robot, or "Ozymandias", 3 different answers.
+  passage: 'On the 5 episodes with texts in all 5 combinations of coder and English source, "Ozymandias" was densest per minute in the current article texts under both coders and in the 2016 texts, which only the primary coder coded, and "Turn, Turn, Turn" from Agents of S.H.I.E.L.D. in the episode-table texts under both coders: 2 winners, which differ by source and not by coder.'
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1169,19 +1407,29 @@ claims:
     reported: '5'
     units: variants
     conditions: coder by English source
+- id: st-common-winners
+  kind: computation
+  passage: 'On the 5 episodes with texts in all 5 combinations of coder and English source, "Ozymandias" was densest per minute in the current article texts under both coders and in the 2016 texts, which only the primary coder coded, and "Turn, Turn, Turn" from Agents of S.H.I.E.L.D. in the episode-table texts under both coders: 2 winners, which differ by source and not by coder.'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/tv_common_cohort/distinct_winners
+    reported: '2'
+    units: episodes
+    conditions: distinct densest episodes on the common cohort
 - id: st-winners
   kind: computation
-  passage: Across 5 combinations of coder and English source, the densest episode per minute was "Memories of the Future" from Attack on Titan, "eps1.7_wh1ter0se.m4v" from Mr. Robot, or "Ozymandias", 3 different answers.
+  passage: When each combination uses every episode it has, the winners also include "Memories of the Future" from Attack on Titan and "eps1.7_wh1ter0se.m4v" from Mr. Robot, 3 in all, but that comparison changes the candidates along with the source.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
     pointer: /stability/tv_distinct_winners
     reported: '3'
     units: episodes
-    conditions: distinct densest episodes
+    conditions: distinct densest episodes, availability-dependent
 - id: st-aot-rt
   kind: computation
-  passage: '"Memories of the Future" wins whenever it is in the comparison, which happens only in the episode-table texts, and its lead follows from a runtime of 23 minutes summarized at 13.7 words per minute.'
+  passage: '"Memories of the Future" appears only in the episode-table texts, and its lead there follows from a runtime of 23 minutes summarized at 13.7 words per minute.'
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1191,7 +1439,7 @@ claims:
     conditions: nominal season-4 episode length
 - id: st-aot-wpm
   kind: computation
-  passage: '"Memories of the Future" wins whenever it is in the comparison, which happens only in the episode-table texts, and its lead follows from a runtime of 23 minutes summarized at 13.7 words per minute.'
+  passage: '"Memories of the Future" appears only in the episode-table texts, and its lead there follows from a runtime of 23 minutes summarized at 13.7 words per minute.'
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1332,7 +1580,7 @@ claims:
     conditions: two-sided permutation
 - id: to-tv
   kind: computation
-  passage: 'This association disappears within media: $0.09$ among television episodes and $-0.21$ among films, and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified permutation p = 0.99).'
+  passage: 'No association was detected within media: $0.09$ among television episodes (interval $-0.78$ to 0.73) and $-0.21$ among films ($-0.73$ to 0.75), and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified bootstrap interval $-0.40$ to 0.41, permutation p = 0.99).'
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1343,7 +1591,7 @@ claims:
     conditions: television episodes, events per minute
 - id: to-film
   kind: computation
-  passage: 'This association disappears within media: $0.09$ among television episodes and $-0.21$ among films, and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified permutation p = 0.99).'
+  passage: 'No association was detected within media: $0.09$ among television episodes (interval $-0.78$ to 0.73) and $-0.21$ among films ($-0.73$ to 0.75), and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified bootstrap interval $-0.40$ to 0.41, permutation p = 0.99).'
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1354,7 +1602,7 @@ claims:
     conditions: films, events per minute
 - id: to-strat
   kind: computation
-  passage: 'This association disappears within media: $0.09$ among television episodes and $-0.21$ among films, and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified permutation p = 0.99).'
+  passage: 'No association was detected within media: $0.09$ among television episodes (interval $-0.78$ to 0.73) and $-0.21$ among films ($-0.73$ to 0.75), and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified bootstrap interval $-0.40$ to 0.41, permutation p = 0.99).'
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1363,9 +1611,79 @@ claims:
     decimals: 2
     units: Spearman rho
     conditions: n-weighted within-medium
+- id: to-ci-primary_events_per_min_tv-ci95-0
+  kind: computation
+  passage: 'No association was detected within media: $0.09$ among television episodes (interval $-0.78$ to 0.73) and $-0.21$ among films ($-0.73$ to 0.75), and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified bootstrap interval $-0.40$ to 0.41, permutation p = 0.99).'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_min_tv/ci95/0
+    reported: '-0.78'
+    decimals: 2
+    units: Spearman rho
+    conditions: percentile bootstrap
+- id: to-ci-primary_events_per_min_tv-ci95-1
+  kind: computation
+  passage: 'No association was detected within media: $0.09$ among television episodes (interval $-0.78$ to 0.73) and $-0.21$ among films ($-0.73$ to 0.75), and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified bootstrap interval $-0.40$ to 0.41, permutation p = 0.99).'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_min_tv/ci95/1
+    reported: '0.73'
+    decimals: 2
+    units: Spearman rho
+    conditions: percentile bootstrap
+- id: to-ci-primary_events_per_min_film-ci95-0
+  kind: computation
+  passage: 'No association was detected within media: $0.09$ among television episodes (interval $-0.78$ to 0.73) and $-0.21$ among films ($-0.73$ to 0.75), and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified bootstrap interval $-0.40$ to 0.41, permutation p = 0.99).'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_min_film/ci95/0
+    reported: '-0.73'
+    decimals: 2
+    units: Spearman rho
+    conditions: percentile bootstrap
+- id: to-ci-primary_events_per_min_film-ci95-1
+  kind: computation
+  passage: 'No association was detected within media: $0.09$ among television episodes (interval $-0.78$ to 0.73) and $-0.21$ among films ($-0.73$ to 0.75), and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified bootstrap interval $-0.40$ to 0.41, permutation p = 0.99).'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_min_film/ci95/1
+    reported: '0.75'
+    decimals: 2
+    units: Spearman rho
+    conditions: percentile bootstrap
+- id: to-ci-stratified_events_per_100_words-ci95-0
+  kind: computation
+  passage: 'No association was detected within media: $0.09$ among television episodes (interval $-0.78$ to 0.73) and $-0.21$ among films ($-0.73$ to 0.75), and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified bootstrap interval $-0.40$ to 0.41, permutation p = 0.99).'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/stratified_events_per_100_words/ci95/0
+    reported: '-0.40'
+    decimals: 2
+    units: Spearman rho
+    conditions: percentile bootstrap
+- id: to-ci-stratified_events_per_100_words-ci95-1
+  kind: computation
+  passage: 'No association was detected within media: $0.09$ among television episodes (interval $-0.78$ to 0.73) and $-0.21$ among films ($-0.73$ to 0.75), and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified bootstrap interval $-0.40$ to 0.41, permutation p = 0.99).'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/stratified_events_per_100_words/ci95/1
+    reported: '0.41'
+    decimals: 2
+    units: Spearman rho
+    conditions: percentile bootstrap
+- id: to-interp
+  kind: interpretation
+  passage: These intervals include strong negative associations, so the data neither show a trade-off within media nor exclude one; establishing its absence would need a prespecified equivalence margin and many more works per medium.
+  rationale: Non-detection is not equivalence; no equivalence margin was prespecified.
 - id: to-strat-p
   kind: computation
-  passage: 'This association disappears within media: $0.09$ among television episodes and $-0.21$ among films, and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified permutation p = 0.99).'
+  passage: 'No association was detected within media: $0.09$ among television episodes (interval $-0.78$ to 0.73) and $-0.21$ among films ($-0.73$ to 0.75), and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified bootstrap interval $-0.40$ to 0.41, permutation p = 0.99).'
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1431,15 +1749,15 @@ claims:
     conditions: two-sided permutation, 10000 draws
 - id: cl-prior
   kind: computation
-  passage: Episodes also answered questions opened earlier in their series, a mean of 2.44 per episode against none for films.
+  passage: Episodes also contained events that resolve questions opened earlier in their series, a mean of 2.44 such events per episode against none for films.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
     pointer: /closure_by_medium/resolves_prior_tv_mean
     reported: '2.44'
     decimals: 2
-    units: questions per episode
-    conditions: events answering questions opened before the text
+    units: resolution events per episode
+    conditions: events coded as resolving questions opened before the text
 - id: cl-musil
   kind: computation
   passage: Musil's unfinished novel had a closure of 0.50 and ranked 6 of 29 from the lowest; an unfinished work need not sit at the bottom of the closure ranking when its summary describes the completed parts.
@@ -1520,7 +1838,7 @@ claims:
     conditions: The Matrix, primary coder
 - id: neo-closure2
   kind: computation
-  passage: Adding a paid-off identity question raises closure to 0.86, and its span from first appearance to last event is 1.00 of the event sequence, against 0.52 for the longest existing setup-payoff pair.
+  passage: Adding one paid-off identity question to this unchanged coding gives a closure of 0.86, and the question spans 1.00 of the event sequence, against 0.52 for the longest existing setup-payoff pair.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1531,7 +1849,7 @@ claims:
     conditions: one added setup paid off
 - id: neo-span
   kind: computation
-  passage: Adding a paid-off identity question raises closure to 0.86, and its span from first appearance to last event is 1.00 of the event sequence, against 0.52 for the longest existing setup-payoff pair.
+  passage: Adding one paid-off identity question to this unchanged coding gives a closure of 0.86, and the question spans 1.00 of the event sequence, against 0.52 for the longest existing setup-payoff pair.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1542,7 +1860,7 @@ claims:
     conditions: first Neo event to last event
 - id: neo-maxspan
   kind: computation
-  passage: Adding a paid-off identity question raises closure to 0.86, and its span from first appearance to last event is 1.00 of the event sequence, against 0.52 for the longest existing setup-payoff pair.
+  passage: Adding one paid-off identity question to this unchanged coding gives a closure of 0.86, and the question spans 1.00 of the event sequence, against 0.52 for the longest existing setup-payoff pair.
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1557,7 +1875,7 @@ claims:
   rationale: The merge is a quotient of the character set; consistency requires no event needing two bodies.
 - id: neo-tri
   kind: computation
-  passage: 'In the primary coding Trinity appears in 9 events and shares 8 of them with Neo: she tells him that Morpheus can answer his questions, removes his tracking device, takes him to Morpheus, is ambushed with him, is spared with him when Cypher is killed, re-enters the simulation with him, frees Morpheus with him, and confesses her love over his body.'
+  passage: 'In the primary coding, 8 of Trinity''s 9 coded events also involve Neo: she tells him that Morpheus can answer his questions, removes his tracking device, takes him to Morpheus, is ambushed with him, is spared with him when Cypher is killed, re-enters the simulation with him, frees Morpheus with him, and confesses her love over his body.'
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1567,7 +1885,7 @@ claims:
     conditions: The Matrix, primary coder
 - id: neo-joint
   kind: computation
-  passage: 'In the primary coding Trinity appears in 9 events and shares 8 of them with Neo: she tells him that Morpheus can answer his questions, removes his tracking device, takes him to Morpheus, is ambushed with him, is spared with him when Cypher is killed, re-enters the simulation with him, frees Morpheus with him, and confesses her love over his body.'
+  passage: 'In the primary coding, 8 of Trinity''s 9 coded events also involve Neo: she tells him that Morpheus can answer his questions, removes his tracking device, takes him to Morpheus, is ambushed with him, is spared with him when Cypher is killed, re-enters the simulation with him, frees Morpheus with him, and confesses her love over his body.'
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1609,7 +1927,7 @@ claims:
     conditions: joint share of Trinity events
 - id: neo-set-tri
   kind: computation
-  passage: Every one of those events must be rewritten, because a single person cannot be inside and outside the simulation at once, and 2 of the 6 setups involve Trinity, including the prophecy that she would fall in love with the One, which pays off in Neo's revival.
+  passage: 'Of the 6 coded setups, 2 have Trinity at one end: whether Neo will have to choose between his life and Morpheus''s, and whether Smith will obtain Zion''s access codes, both paid off by the rescue of Morpheus in which she takes part.'
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1619,7 +1937,7 @@ claims:
     conditions: setups with Trinity at either end or in the question
 - id: neo-set-all
   kind: computation
-  passage: Every one of those events must be rewritten, because a single person cannot be inside and outside the simulation at once, and 2 of the 6 setups involve Trinity, including the prophecy that she would fall in love with the One, which pays off in Neo's revival.
+  passage: 'Of the 6 coded setups, 2 have Trinity at one end: whether Neo will have to choose between his life and Morpheus''s, and whether Smith will obtain Zion''s access codes, both paid off by the rescue of Morpheus in which she takes part.'
   evidence:
     file: simulation/output/results.json
     run_id: analysis
@@ -1627,13 +1945,29 @@ claims:
     reported: '6'
     units: setups
     conditions: The Matrix, primary coder
+- id: neo-bookkeeping
+  kind: interpretation
+  passage: 'This is bookkeeping on the existing coding: a full rewrite would also change or remove existing setups and payoffs, and its closure was not measured because no rewritten narrative was written and coded.'
+  rationale: The 0.86 is (payoffs + 1)/(setups + 1) on the unchanged coding; no rewritten narrative was coded.
+- id: neo-tags
+  kind: interpretation
+  passage: 'A shared agent tag does not show that an event needs two bodies: the crew ambush or Tank''s killing of Cypher could survive the merge with changed participants, while a conversation between the two or the confession over Neo''s body could not in its present form. Whether each event must change depends on the scene, which the coding does not record.'
+  rationale: Joint agent tags do not establish two-body requirements; scene-level judgment is needed.
+- id: neo-prophecy
+  kind: interpretation
+  passage: The prophecy that Trinity would fall in love with the One is revealed and fulfilled at the end of the summary and was not coded as a setup.
+  rationale: 'Checked against the frozen primary coding: no setup question mentions love (matrix_rewrite_primary/love_prophecy_coded_as_setup is false).'
+- id: concl
+  kind: interpretation
+  passage: Closure, as a setup-resolution proxy, is coded with lower agreement, and no association between density and closure was detected once serial episodes are compared with episodes and films with films, although the intervals leave room for one.
+  rationale: Summarizes the trade-off result without claiming absence.
 - id: neo-cost
   kind: interpretation
-  passage: The rewrite removes a second agent whose choices the plot depends on and the romance that resolves the climax, and replaces them with one concealed identity. It changes the film's structure more than it changes its density.
-  rationale: Weighs the added arc against the removed agent and romance.
+  passage: As proposed, the rewrite removes a second agent whose choices the plot depends on and the romance that resolves the climax, and replaces them with one concealed identity; its effect on the film's event density was not measured.
+  rationale: States the structural change of the proposal; its density effect was not measured.
 - id: limits
   kind: interpretation
-  passage: Three limits matter. The works are a purposive sample, and the within-medium tests have about ten works each, so they can exclude only strong associations. The coders are two models from one family, so agreement between them may overstate agreement with human annotators, and the spot-check covers only two works.
+  passage: Three limits matter. The works are a purposive sample, and the within-medium tests have about ten works each, so they can exclude only strong associations. The coders are two models from one family, and the spot-check was a second reading by the primary model covering only two works, so none of the agreement figures is an accuracy estimate against human annotation.
   rationale: States the sample, coder-family and spot-check limits.
 - id: availability
   kind: definition

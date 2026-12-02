@@ -1,0 +1,188 @@
+{
+  "verdicts": [
+    {
+      "finding_id": "codex:F01",
+      "severity": "blocker",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:9,75–77,89 now reports non-detection and explicitly allows a trade-off. Recomputed intervals match: television [-0.7823, 0.7273], films [-0.7314, 0.7484], and weighted within-medium correlation [-0.3987, 0.4139]."
+    },
+    {
+      "finding_id": "codex:F02",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:27 restricts both numerator and denominator to locally opened questions, defines the empty-denominator case, and states the implemented payoff-order rule. This agrees with simulation/pdcore/narrative.py:95–109."
+    },
+    {
+      "finding_id": "codex:F03",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:9,59,89 distinguishes film agreement from television and prose. The new medium-specific estimates and intervals reproduce, including film event-count ICC 0.2097, mean absolute discrepancy 7.3 events, and maximum discrepancy 16. The general reliability claim has been narrowed."
+    },
+    {
+      "finding_id": "codex:F04",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:67 identifies 77% as an algebraic covariance allocation, separately reports regression R-squared 0.60, acknowledges the shared denominator, and says editorial and substantive contributions cannot be separated. Recomputed values are 0.7670 and 0.6044 respectively; lines 9 and 89 now conclude summary sensitivity."
+    },
+    {
+      "finding_id": "codex:F05",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:73 leads with five common episodes across five variants. Recalculation confirms Ozymandias wins the article variants and Turn, Turn, Turn wins both episode-table variants. Availability-dependent winners are distinguished explicitly. A new error about coverage of the historical texts is listed separately."
+    },
+    {
+      "finding_id": "codex:F06",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:51 identifies the checker as another claude-opus-5-5 session, labels precision and recall model-adjudicated, and distinguishes agreement from independent accuracy. Line 91 repeats this limitation consistently with simulation/data/spotcheck.json."
+    },
+    {
+      "finding_id": "codex:F07",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:85 now names the recorded S3 and S4 questions, both paid off at E25, and states that the love prophecy was not coded as a setup. Direct inspection of the frozen Matrix coding and summary confirms this."
+    },
+    {
+      "finding_id": "codex:F08",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:35–41 identifies Sims et al. as the quantitative predecessor and distinguishes event-trigger tokens from summary occurrences. Section 6, p. 3630 of the [ACL paper](https://aclanthology.org/P19-1353.pdf) confirms its event-ratio and reciprocal-distance measures."
+    },
+    {
+      "finding_id": "codex:F09",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:39 engages Klauk et al. and identifies the statistic as an equally weighted setup-resolution proxy, including its failure to represent question salience; line 89 retains that narrowed interpretation. The added reference matches Crossref, and its abstract and §3.2 support the discussion. This closes the issue through narrowing, without establishing validity against reader judgments."
+    },
+    {
+      "finding_id": "codex:F10",
+      "severity": "minor",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:77 now reports events resolving inherited questions. The frozen episode counts sum to 22 across nine episodes, reproducing 2.44 resolution events per episode."
+    },
+    {
+      "finding_id": "codex:F11",
+      "severity": "minor",
+      "verdict": "closed",
+      "evidence": "references.yaml records Moretti as volume 2, issue 68, pages 80–102. Independent curl retrieval of the [Crossref record](https://api.crossref.org/works/10.64590/vko) confirms these fields."
+    },
+    {
+      "finding_id": "codex:F12",
+      "severity": "minor",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:15 replaces the roadmap with a measurement criterion. Lines 45–47 distinguish thirty selected works from twenty-nine coded works, matching the recorded corpus."
+    }
+  ],
+  "new_problems": [
+    {
+      "id": "closure:N01",
+      "severity": "minor",
+      "location": "paper/PAPER.md:73",
+      "problem": "The new matched-cohort sentence says the current and 2016 article results hold under both coders, but only the primary coder annotated the 2016 texts.",
+      "evidence": "simulation/output/results.json:/stability/tv_common_cohort/top_by_variant contains Opus current, episode-table and historical variants, plus Sonnet current and episode-table variants. There is no Sonnet historical variant. Restrict the historical winner statement to the primary coder."
+    },
+    {
+      "id": "closure:N02",
+      "severity": "major",
+      "location": "paper/PAPER.md:9,83–85; simulation/run_all.py:437–459 (retained extension claim, newly identified)",
+      "problem": "The extension treats joint character tags as proof that eight events necessarily require rewriting. It also needs to distinguish adding a question to the unchanged coding from measuring the completed character-merging rewrite.",
+      "evidence": "Line 437 counts events whose agent lists contain both names; it does not test simultaneous locations or two-body requirements. E19 is a crew ambush and E22 is Tank killing Cypher: these occurrences can survive identifying their beneficiaries. Line 459 obtains 0.86 solely as (5+1)/(6+1), retaining all existing setups and payoffs despite the proposed edits. Report potentially affected events and explicitly conditional bookkeeping, or analyse a specified rewritten narrative."
+    }
+  ],
+  "claims_coverage": {
+    "complete": true,
+    "unbound_numbers": [],
+    "note": "The complete manuscript was checked for numeral and spelled-out quantities using the requested exclusions; there are no tables. All quantities occur in bound passages. All 162 computation bindings match the recorded results, and rerunning the analysis reproduced every non-metadata result. Recorded hashes match, and all nine tests pass."
+  },
+  "source_claims": [
+    {
+      "claim_id": "src-wpfilm",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Retrieved revision 1387086544 through the MediaWiki API and read its Plot section. It recommends 400–700 words, with exceptions for unusual or complicated structures. [Frozen guideline](https://en.wikipedia.org/w/index.php?oldid=1387086544)."
+    },
+    {
+      "claim_id": "src-wptv",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Retrieved revision 1386000484 through the MediaWiki API and read Plot section length. It specifies at most 400 words for episode articles and 200 per episode in tables. [Frozen guideline](https://en.wikipedia.org/w/index.php?oldid=1386000484)."
+    },
+    {
+      "claim_id": "src-reagan",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "The publisher abstract describes classifying Project Gutenberg fiction and finding six core emotional arcs. [Publisher article](https://link.springer.com/article/10.1140/epjds/s13688-016-0093-1)."
+    },
+    {
+      "claim_id": "src-boyd",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read the abstract and Text analytic approach section through Europe PMC full-text XML. These support the corpus scale, three processes, and function/cognitive-word categories. [Full text](https://europepmc.org/articles/PMC7413736)."
+    },
+    {
+      "claim_id": "src-toubia",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read Measures on pp. 1–2 of the author-hosted published paper. Text windows become embedding-space points; speed measures distance between successive points. [Published paper](https://faculty.wharton.upenn.edu/wp-content/uploads/2016/11/How-Quantifying-the-Shapes-of-Stories-Predicts-their-Success.pdf)."
+    },
+    {
+      "claim_id": "src-wang",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "The ACL abstract describes controlling outline pacing through an event-concreteness evaluator. The connection to summary budgets is the manuscript's interpretation. [ACL abstract](https://aclanthology.org/2023.findings-emnlp.723/)."
+    },
+    {
+      "claim_id": "src-labatut",
+      "verdict": "not supported",
+      "depth": "fulltext",
+      "note": "The journal abstract and 2019 author preprint support the character-network definition, but not the assertion that graph methods are mostly character networks. The preprint introduction, p. 5, explicitly excludes non-character graph approaches from its survey. Narrow the passage to the surveyed approach. [Author preprint](https://arxiv.org/pdf/1907.02704v1)."
+    },
+    {
+      "claim_id": "src-sims",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read §4.1, p. 3627, confirming annotation agreement of 82.1 F-score, and the abstract/results confirming the best detector's 73.9 F1. [ACL paper](https://aclanthology.org/P19-1353.pdf)."
+    },
+    {
+      "claim_id": "src-sims-ratio",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read §6, p. 3630, and Table 4. They define realis-event tokens divided by tokens and its reciprocal as event distance. [ACL paper](https://aclanthology.org/P19-1353.pdf)."
+    },
+    {
+      "claim_id": "src-klauk",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Checked the new reference against Crossref using curl: authors, title, year, journal, volume, issue and pages match. Read the abstract and §3.2, including D4–D6, supporting the discussion of presiding questions, graded closure and plot-relative closure. [Publisher full text](https://www.degruyterbrill.com/document/doi/10.1515/jls-2016-0003/html)."
+    },
+    {
+      "claim_id": "src-papalampidi",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Papalampidi's abstract explicitly describes synopsis turning-point annotation and projection onto screenplay scenes. Separately checked Bamman's abstract and §2.1 to verify the combined passage's Wikipedia-corpus clause. [Papalampidi abstract](https://aclanthology.org/D19-1180/); [Bamman full text](https://aclanthology.org/P13-1035.pdf)."
+    },
+    {
+      "claim_id": "src-ahuja",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Read the arXiv abstract, which introduces the FlawedFictions benchmark and defines plot holes through violations of internal story logic. This supports the benchmark claim and the distinction from merely unanswered questions. [Author abstract](https://arxiv.org/abs/2504.11900)."
+    },
+    {
+      "claim_id": "src-gilardi",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read the published abstract and Results section. They report ChatGPT outperforming crowd workers on several classification tasks. The sentence's final clause concerns this manuscript's own results. [Published article](https://www.pnas.org/doi/10.1073/pnas.2305016120)."
+    }
+  ],
+  "visual": {
+    "page_count": 12,
+    "pages_inspected": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "all_pages_inspected": true,
+    "problems": []
+  },
+  "contribution_after": {
+    "verdict": "new result",
+    "assessment": "The defensible contribution is new, dataset-specific evidence about summary-source sensitivity and differences in coder agreement across media. Event density and question-based closure have established predecessors; the categorical presentation and Matrix bookkeeping do not establish additional results about underlying works or perceived closure."
+  },
+  "summary": "All twelve reported findings are closed, but the retained Matrix rewrite inference, a new coder-coverage error, and one unsupported source generalization still need correction. Computations reproduce and quantitative coverage is complete. The abstract has 248 words; the availability section, self-reference screening and twelve-page visual review pass."
+}

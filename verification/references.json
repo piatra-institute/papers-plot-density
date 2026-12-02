@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "references_sha256": "0fee1d8d171c303084c97e208d62f2e8e3d83a82bd8a26e2923b17cea5bd0159",
+  "references_sha256": "4a8535eddece689420139b4b456bacee30dcad7f867090da18da8e3b80b5b426",
   "bibliography_inputs": {
-    "references.yaml": "0fee1d8d171c303084c97e208d62f2e8e3d83a82bd8a26e2923b17cea5bd0159"
+    "references.yaml": "4a8535eddece689420139b4b456bacee30dcad7f867090da18da8e3b80b5b426"
   },
   "entries": [
     {
@@ -60,7 +60,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:15.901322+00:00",
+      "fetched_at": "2026-12-02T19:03:14.387151+00:00",
       "record_sha256": "25775bbdb48f49d99645815e0e07002ef321dc819a2f371e09d5bf04b56f723c",
       "suggestions": [],
       "message": "different fields: page"
@@ -71,7 +71,7 @@
       "outcome": "unverified",
       "compared_fields": {},
       "registry": null,
-      "fetched_at": "2026-12-02T18:20:16.678227+00:00",
+      "fetched_at": "2026-12-02T19:03:15.499448+00:00",
       "record_sha256": null,
       "suggestions": [
         {
@@ -153,7 +153,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:17.244339+00:00",
+      "fetched_at": "2026-12-02T19:03:16.085721+00:00",
       "record_sha256": "cacae23a92e16e147722d5cc28df24d8d85c5bc85c992e0a260b4780bddc27f3",
       "suggestions": [],
       "message": "identity matches"
@@ -212,7 +212,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:17.826173+00:00",
+      "fetched_at": "2026-12-02T19:03:16.718075+00:00",
       "record_sha256": "ad65dbe0b043c69e6ba01a6174fb70993ed7f0d2bff5e25565fef9ba3ba875ca",
       "suggestions": [],
       "message": "identity matches"
@@ -223,7 +223,7 @@
       "outcome": "unverified",
       "compared_fields": {},
       "registry": null,
-      "fetched_at": "2026-12-02T18:20:19.152974+00:00",
+      "fetched_at": "2026-12-02T19:03:17.818489+00:00",
       "record_sha256": null,
       "suggestions": [
         {
@@ -305,7 +305,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:19.692545+00:00",
+      "fetched_at": "2026-12-02T19:03:18.393139+00:00",
       "record_sha256": "73c4b32d17f0486d4b5ae6c1852e4a42552e01466fb098fc690ff09072febc79",
       "suggestions": [],
       "message": "identity matches"
@@ -364,7 +364,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:20.248225+00:00",
+      "fetched_at": "2026-12-02T19:03:19.138642+00:00",
       "record_sha256": "445da93e2076b647c25b2eac65aa93a9774d11eeedddee08eb6f7b73c6734058",
       "suggestions": [],
       "message": "different fields: page"
@@ -424,7 +424,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:20.841457+00:00",
+      "fetched_at": "2026-12-02T19:03:19.709525+00:00",
       "record_sha256": "f5dcb0674c5d5175987be2dd519ab1e1696d5407fe7d9611f6def9f62b94516b",
       "suggestions": [],
       "message": "different fields: page"
@@ -483,7 +483,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:21.440803+00:00",
+      "fetched_at": "2026-12-02T19:03:20.396110+00:00",
       "record_sha256": "b579711fe4eb2a9949e418a996db6d2de686a90a2f795ef8242eee154366aecb",
       "suggestions": [],
       "message": "identity matches"
@@ -538,7 +538,7 @@
         }
       },
       "registry": "DataCite",
-      "fetched_at": "2026-12-02T18:20:21.869254+00:00",
+      "fetched_at": "2026-12-02T19:03:20.836416+00:00",
       "record_sha256": "d4930e4156f106c79bbf9d14fe0c403e816c783f1d2885898ea4f362dec79b44",
       "suggestions": [],
       "message": "different fields: container-title"
@@ -546,7 +546,7 @@
     {
       "id": "moretti2011",
       "doi": "10.64590/vko",
-      "outcome": "advisory",
+      "outcome": "verified",
       "compared_fields": {
         "title": {
           "reference": "Network theory, plot analysis",
@@ -582,14 +582,14 @@
           "match": true
         },
         "volume": {
-          "reference": "68",
+          "reference": "2",
           "registry": "2",
-          "match": false
+          "match": true
         },
         "issue": {
-          "reference": null,
+          "reference": "68",
           "registry": "68",
-          "match": false
+          "match": true
         },
         "page": {
           "reference": "80-102",
@@ -598,10 +598,10 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:22.796856+00:00",
+      "fetched_at": "2026-12-02T19:03:21.538646+00:00",
       "record_sha256": "145ddb91070c612decc4d23e748ee485c08af4baf6e8f0b5895dd3611e1bc38a",
       "suggestions": [],
-      "message": "different fields: volume, issue"
+      "message": "identity matches"
     },
     {
       "id": "labatut2019",
@@ -660,7 +660,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:23.524528+00:00",
+      "fetched_at": "2026-12-02T19:03:22.648110+00:00",
       "record_sha256": "8cf1ca64a8fcfebbb350f1ff36a629cf52d908efa95bfd3474489e9f88217bc8",
       "suggestions": [],
       "message": "identity matches"
@@ -719,7 +719,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:24.073631+00:00",
+      "fetched_at": "2026-12-02T19:03:23.242803+00:00",
       "record_sha256": "fe7b30b18c89ab5255e2f1a6a3a741ef4321afe70d13c8203ab25c754875cdc9",
       "suggestions": [],
       "message": "identity matches"
@@ -779,7 +779,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:24.672518+00:00",
+      "fetched_at": "2026-12-02T19:03:23.939479+00:00",
       "record_sha256": "884db5c2cf2eb98122b81434c853ae0969fd5b91efc0cc1491f15f88157adf47",
       "suggestions": [],
       "message": "identity matches"
@@ -838,7 +838,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:25.300226+00:00",
+      "fetched_at": "2026-12-02T19:03:24.574647+00:00",
       "record_sha256": "c8453bc31e8630f0ba2c8f822d5aceb94829f9ea5547e29de810d1d01195f71a",
       "suggestions": [],
       "message": "different fields: page"
@@ -898,8 +898,68 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:25.992653+00:00",
+      "fetched_at": "2026-12-02T19:03:25.166757+00:00",
       "record_sha256": "33a79d661a76c685a680fc052530a8ba0528fc8a5955a67f929fcaa9180e3487",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "klauk2016",
+      "doi": "10.1515/jls-2016-0003",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "More on narrative closure",
+          "registry": [
+            "More on narrative closure"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "klauk",
+          "registry": "klauk",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2016
+          ],
+          "registry": [
+            2016,
+            2016,
+            2016,
+            2016
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Journal of Literary Semantics",
+          "registry": [
+            "Journal of Literary Semantics"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "45",
+          "registry": "45",
+          "match": true
+        },
+        "issue": {
+          "reference": "1",
+          "registry": "1",
+          "match": true
+        },
+        "page": {
+          "reference": "21-48",
+          "registry": "21-48",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T19:03:25.857407+00:00",
+      "record_sha256": "4074ba35f61d571e9b65440857335f0c3bc9da339e76974a59d064dd87c4ef7f",
       "suggestions": [],
       "message": "identity matches"
     },
@@ -909,7 +969,7 @@
       "outcome": "unverified",
       "compared_fields": {},
       "registry": null,
-      "fetched_at": "2026-12-02T18:20:26.458701+00:00",
+      "fetched_at": "2026-12-02T19:03:26.746168+00:00",
       "record_sha256": null,
       "suggestions": [
         {
@@ -992,7 +1052,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:27.088005+00:00",
+      "fetched_at": "2026-12-02T19:03:27.368716+00:00",
       "record_sha256": "8e87931b36cd78f138638bafda88c4e82cb15a0f4c97f8cee3dc77ba03848b6b",
       "suggestions": [],
       "message": "different fields: container-title"
@@ -1051,7 +1111,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:27.580779+00:00",
+      "fetched_at": "2026-12-02T19:03:27.922725+00:00",
       "record_sha256": "baacb15f0a44a58cb053de8bfc5e5f18574a934eb0e5581a75e637b9a7c6db1d",
       "suggestions": [],
       "message": "identity matches"
@@ -1111,7 +1171,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:20:28.134740+00:00",
+      "fetched_at": "2026-12-02T19:03:28.550718+00:00",
       "record_sha256": "7e79f9aeef2c229f6e66db4470947e9f6df27681565952d4c755476bf86fe8dd",
       "suggestions": [],
       "message": "different fields: page"
@@ -1122,7 +1182,7 @@
       "outcome": "unverified",
       "compared_fields": {},
       "registry": null,
-      "fetched_at": "2026-12-02T18:20:28.614123+00:00",
+      "fetched_at": "2026-12-02T19:03:29.398486+00:00",
       "record_sha256": null,
       "suggestions": [
         {
@@ -1156,7 +1216,7 @@
       "outcome": "unverified",
       "compared_fields": {},
       "registry": null,
-      "fetched_at": "2026-12-02T18:20:29.123653+00:00",
+      "fetched_at": "2026-12-02T19:03:30.872717+00:00",
       "record_sha256": null,
       "suggestions": [
         {

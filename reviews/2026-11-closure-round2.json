@@ -1,0 +1,186 @@
+{
+  "verdicts": [
+    {
+      "finding_id": "codex:F01",
+      "severity": "blocker",
+      "verdict": "closed",
+      "evidence": "PAPER.md:9,75,77,89 now reports non-detection and explicitly allows a trade-off. Recomputed intervals match the manuscript: television [-0.7823, 0.7273], films [-0.7314, 0.7484], and the weighted statistic [-0.3987, 0.4139]."
+    },
+    {
+      "finding_id": "codex:F02",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "PAPER.md:27 restricts both numerator and denominator to locally opened questions, defines the empty-denominator case as undefined, and explains the coding convention. This agrees with simulation/pdcore/narrative.py:95–106."
+    },
+    {
+      "finding_id": "codex:F03",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "PAPER.md:59 reports agreement separately by medium with intervals and film discrepancies; lines 9 and 89 narrow the conclusion accordingly. Recomputed event-count ICCs are 0.9300 for television, 0.8571 for prose and 0.2097 for films."
+    },
+    {
+      "finding_id": "codex:F04",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "PAPER.md:67 identifies the 77% as an algebraic covariance allocation, separately reports regression R², acknowledges the shared denominator, and leaves editorial versus substantive contributions unidentified. Recomputed allocation 0.7670 and R² 0.6044 match. Lines 9 and 89 now conclude summary sensitivity."
+    },
+    {
+      "finding_id": "codex:F05",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "PAPER.md:73 uses five common episodes across five variants. Recomputing /stability/tv_common_cohort confirms Ozymandias wins the article variants and Turn, Turn, Turn wins both episode-table variants. Availability-dependent winners are separately identified as changing the candidate set."
+    },
+    {
+      "finding_id": "codex:F06",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "PAPER.md:51 identifies the checker as another claude-opus-5-5 session, labels precision and recall as model-adjudicated, and describes them as agreement. Line 91 repeats the limitation. This matches simulation/data/spotcheck.json."
+    },
+    {
+      "finding_id": "codex:F07",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "PAPER.md:85 now names the two recorded setups: Neo's choice concerning Morpheus and Smith obtaining Zion's codes. Direct inspection confirms S3 and S4 both terminate at E25, whose agents include Trinity. The love prophecy is explicitly identified as uncoded."
+    },
+    {
+      "finding_id": "codex:F08",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "PAPER.md:37 identifies Sims et al.'s events-per-token ratio as the direct predecessor and distinguishes its event-trigger unit from summary occurrences. Lines 35 and 41 remove the closest-measure claim for Toubia and locate the contribution in the empirical comparisons."
+    },
+    {
+      "finding_id": "codex:F09",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "PAPER.md:39 engages Klauk et al., explains equal weighting and its consequences, and limits interpretation to a setup-resolution proxy; line 89 retains that scope. The new reference's authors, title, year, journal, volume, issue and pages match the retrieved Crossref record."
+    },
+    {
+      "finding_id": "codex:F10",
+      "severity": "minor",
+      "verdict": "closed",
+      "evidence": "PAPER.md:77 now reports events resolving inherited questions. The cl-prior binding also uses resolution events per episode. Recomputed /closure_by_medium/resolves_prior_tv_mean is 2.44."
+    },
+    {
+      "finding_id": "codex:F11",
+      "severity": "minor",
+      "verdict": "closed",
+      "evidence": "references.yaml records Moretti as volume 2, issue 68, matching the independently retrieved Crossref DOI record. PDF page 11 renders these fields correctly."
+    },
+    {
+      "finding_id": "codex:F12",
+      "severity": "minor",
+      "verdict": "closed",
+      "evidence": "The roadmap at PAPER.md:15 is replaced by the measurement condition being investigated. Lines 45–47 distinguish thirty selected works from twenty-nine coded works, matching the reproduced corpus results."
+    }
+  ],
+  "new_problems": [],
+  "claims_coverage": {
+    "complete": true,
+    "unbound_numbers": [],
+    "note": "Scanned the entire manuscript and manually checked text outside bound passages. All 258 numeral/number-word tokens found by the repository audit are covered, including tokens beyond the requested quantity scope. All claim passages occur in the manuscript, and all 162 computation bindings match their recorded results, scales and rounding."
+  },
+  "source_claims": [
+    {
+      "claim_id": "src-wpfilm",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Retrieved revision 1387086544 through the MediaWiki API and read its Plot section. It recommends 400–700 words, with exceptions for unusual or complicated structures. [Frozen guideline](https://en.wikipedia.org/w/index.php?oldid=1387086544)."
+    },
+    {
+      "claim_id": "src-wptv",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Retrieved revision 1386000484 through the MediaWiki API and read Plot section length. It specifies at most 400 words for episode articles and 200 per episode in tables. [Frozen guideline](https://en.wikipedia.org/w/index.php?oldid=1386000484)."
+    },
+    {
+      "claim_id": "src-reagan",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "The publisher abstract describes classifying Project Gutenberg fiction and finding six core emotional arcs. [Publisher article](https://link.springer.com/article/10.1140/epjds/s13688-016-0093-1)."
+    },
+    {
+      "claim_id": "src-boyd",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read the abstract and Text analytic approach section through Europe PMC full-text XML. These support the corpus scale, three processes, and function/cognitive-word categories. [Full text](https://europepmc.org/articles/PMC7413736)."
+    },
+    {
+      "claim_id": "src-toubia",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read Measures on pp. 1–2 of the author-hosted published paper. Text windows become embedding-space points; speed measures distance between successive points. [Published paper](https://faculty.wharton.upenn.edu/wp-content/uploads/2016/11/How-Quantifying-the-Shapes-of-Stories-Predicts-their-Success.pdf)."
+    },
+    {
+      "claim_id": "src-wang",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "The ACL abstract describes controlling outline pacing through an event-concreteness evaluator. The connection to summary budgets is the manuscript's interpretation. [ACL abstract](https://aclanthology.org/2023.findings-emnlp.723/)."
+    },
+    {
+      "claim_id": "src-labatut",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Judged afresh. Checked journal identity through Crossref, then read the author preprint's abstract and introduction, especially §1.3, p. 5. They support the character-network definition and explicitly exclude scene-transition and narrative-structure graphs from the survey. The recorded quotation matches after omitting the two disclosed citation numbers. The journal full text was not compared. [Author preprint](https://arxiv.org/pdf/1907.02704v1)."
+    },
+    {
+      "claim_id": "src-sims",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read §4.1, p. 3627, confirming annotation agreement of 82.1 F-score, and the abstract/results confirming the best detector's 73.9 F1. [ACL paper](https://aclanthology.org/P19-1353.pdf)."
+    },
+    {
+      "claim_id": "src-sims-ratio",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read §6, p. 3630, and Table 4. They define realis-event tokens divided by tokens and its reciprocal as event distance. [ACL paper](https://aclanthology.org/P19-1353.pdf)."
+    },
+    {
+      "claim_id": "src-klauk",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Checked the new reference against Crossref using curl: authors, title, year, journal, volume, issue and pages match. Read the abstract and §3.2, including D4–D6, supporting the discussion of presiding questions, graded closure and plot-relative closure. [Publisher full text](https://www.degruyterbrill.com/document/doi/10.1515/jls-2016-0003/html)."
+    },
+    {
+      "claim_id": "src-papalampidi",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Papalampidi's abstract explicitly describes synopsis turning-point annotation and projection onto screenplay scenes. Separately checked Bamman's abstract and §2.1 to verify the combined passage's Wikipedia-corpus clause. [Papalampidi abstract](https://aclanthology.org/D19-1180/); [Bamman full text](https://aclanthology.org/P13-1035.pdf)."
+    },
+    {
+      "claim_id": "src-ahuja",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Read the arXiv abstract, which introduces the FlawedFictions benchmark and defines plot holes through violations of internal story logic. This supports the benchmark claim and the distinction from merely unanswered questions. [Author abstract](https://arxiv.org/abs/2504.11900)."
+    },
+    {
+      "claim_id": "src-gilardi",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read the published abstract and Results section. They report ChatGPT outperforming crowd workers on several classification tasks. The sentence's final clause concerns this manuscript's own results. [Published article](https://www.pnas.org/doi/10.1073/pnas.2305016120)."
+    }
+  ],
+  "visual": {
+    "page_count": 12,
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "all_pages_inspected": true,
+    "problems": []
+  },
+  "contribution_after": {
+    "verdict": "new result",
+    "assessment": "Relative to Sims et al.'s event ratio, the paper adds corpus-specific evidence about summary-source sensitivity and model agreement across 77 texts representing 29 works. Its contribution is the empirical audit; the categorical formulation restates established concepts, and the Neo/Trinity calculation is now appropriately limited to bookkeeping on existing annotations."
+  },
+  "summary": "All 12 findings are closed. Every non-metadata results block reproduced, recorded hashes matched, and nine tests passed. Twelve source verdicts were preserved unchanged and src-labatut was checked afresh. No new problems were found. The abstract has 249 words, the availability section supplies repository and dataset details, and no prohibited self-references or visual defects were found."
+}

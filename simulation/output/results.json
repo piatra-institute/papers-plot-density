@@ -3176,7 +3176,90 @@
    "closure_spearman": 0.6115,
    "closure_mean_abs_diff": 0.1444,
    "closure_pooled_a": 0.7462,
-   "closure_pooled_b": 0.7174
+   "closure_pooled_b": 0.7174,
+   "events_icc_ci95": [
+    0.7825,
+    0.9017
+   ],
+   "density_icc_ci95": [
+    0.8781,
+    0.9588
+   ],
+   "closure_icc_ci95": [
+    0.3463,
+    0.8746
+   ],
+   "by_medium": {
+    "tv": {
+     "n_texts": 15,
+     "events_icc": 0.93,
+     "events_icc_ci95": [
+      0.8442,
+      0.9761
+     ],
+     "events_spearman": 0.9883,
+     "events_mean_abs_diff": 2.53,
+     "events_max_abs_diff": 10,
+     "events_median_rel_diff": 0.0526,
+     "density_icc": 0.9358,
+     "density_icc_ci95": [
+      0.8523,
+      0.9701
+     ],
+     "closure_icc": 0.5903,
+     "closure_icc_ci95": [
+      0.0608,
+      0.8601
+     ],
+     "closure_mean_abs_diff": 0.2039
+    },
+    "film": {
+     "n_texts": 10,
+     "events_icc": 0.2097,
+     "events_icc_ci95": [
+      -0.0575,
+      0.4953
+     ],
+     "events_spearman": 0.4798,
+     "events_mean_abs_diff": 7.3,
+     "events_max_abs_diff": 16,
+     "events_median_rel_diff": 0.1996,
+     "density_icc": 0.5365,
+     "density_icc_ci95": [
+      0.1486,
+      0.7822
+     ],
+     "closure_icc": 0.8204,
+     "closure_icc_ci95": [
+      0.1758,
+      0.9179
+     ],
+     "closure_mean_abs_diff": 0.0667
+    },
+    "prose": {
+     "n_texts": 10,
+     "events_icc": 0.8571,
+     "events_icc_ci95": [
+      0.7227,
+      0.9324
+     ],
+     "events_spearman": 0.9605,
+     "events_mean_abs_diff": 12.0,
+     "events_max_abs_diff": 50,
+     "events_median_rel_diff": 0.2114,
+     "density_icc": 0.8975,
+     "density_icc_ci95": [
+      0.7717,
+      0.9508
+     ],
+     "closure_icc": 0.3306,
+     "closure_icc_ci95": [
+      -0.4073,
+      0.8968
+     ],
+     "closure_mean_abs_diff": 0.1328
+    }
+   }
   },
   "retest": {
    "n_texts": 10,
@@ -3190,7 +3273,44 @@
    "closure_spearman": 0.8605,
    "closure_mean_abs_diff": 0.086,
    "closure_pooled_a": 0.8235,
-   "closure_pooled_b": 0.7794
+   "closure_pooled_b": 0.7794,
+   "events_icc_ci95": [
+    0.7337,
+    0.9609
+   ],
+   "density_icc_ci95": [
+    0.8427,
+    0.9596
+   ],
+   "closure_icc_ci95": [
+    0.5154,
+    0.9512
+   ],
+   "by_medium": {
+    "prose": {
+     "n_texts": 5,
+     "events_icc": 0.8577,
+     "events_icc_ci95": [
+      0.4415,
+      0.9811
+     ],
+     "events_spearman": 1.0,
+     "events_mean_abs_diff": 10.4,
+     "events_max_abs_diff": 30,
+     "events_median_rel_diff": 0.1379,
+     "density_icc": 0.9333,
+     "density_icc_ci95": [
+      0.5393,
+      0.964
+     ],
+     "closure_icc": 0.5074,
+     "closure_icc_ci95": [
+      -0.2464,
+      0.9
+     ],
+     "closure_mean_abs_diff": 0.0948
+    }
+   }
   }
  },
  "length": {
@@ -3230,6 +3350,7 @@
   "events_per_10min_max": 7.83,
   "variance_share_words_per_minute": 0.767,
   "variance_share_events_per_word": 0.233,
+  "r_squared_log_density_on_log_words_per_min": 0.6044,
   "spearman_density_words_per_min": 0.8018,
   "spearman_density_inverse_runtime": 0.8372,
   "film_words_per_min_median": 5.8,
@@ -3416,6 +3537,43 @@
    ],
    "words_ratio_median": 0.4045
   },
+  "tv_common_cohort": {
+   "episodes": [
+    "aos-s1e17",
+    "bb-s5e14",
+    "bsg-s4e15",
+    "got-s6e10",
+    "lost-s5e16"
+   ],
+   "n": 5,
+   "top_by_variant": {
+    "claude-opus-5-5__main|en_cur": {
+     "top": "bb-s5e14",
+     "top_events_per_10min": 6.6
+    },
+    "claude-opus-5-5__main|en_list": {
+     "top": "aos-s1e17",
+     "top_events_per_10min": 4.29
+    },
+    "claude-opus-5-5__main|en_old": {
+     "top": "bb-s5e14",
+     "top_events_per_10min": 7.45
+    },
+    "claude-sonnet-5-5__main|en_cur": {
+     "top": "bb-s5e14",
+     "top_events_per_10min": 7.87
+    },
+    "claude-sonnet-5-5__main|en_list": {
+     "top": "aos-s1e17",
+     "top_events_per_10min": 4.29
+    }
+   },
+   "distinct_winners": 2,
+   "winners": [
+    "aos-s1e17",
+    "bb-s5e14"
+   ]
+  },
   "tv_most_dense_by_variant": {
    "claude-opus-5-5__main|en_cur": {
     "n": 6,
@@ -3531,6 +3689,10 @@
   "stratified_events_per_100_words": {
    "n": 29,
    "weighted_within_medium_spearman": 0.0016,
+   "ci95": [
+    -0.3987,
+    0.4139
+   ],
    "perm_p": 0.992
   }
  },
@@ -3557,6 +3719,51 @@
    "joint_share_of_trinity_events": 0.5833,
    "setups": 11,
    "setups_involving_trinity": 6,
+   "setups_involving_trinity_detail": [
+    {
+     "id": "S1",
+     "question": "How did Trinity vanish from the phone booth?",
+     "opened_at": "E4",
+     "payoff": "E22",
+     "trinity_at": "opening "
+    },
+    {
+     "id": "S3",
+     "question": "What danger threatens Neo?",
+     "opened_at": "E8",
+     "payoff": "E9",
+     "trinity_at": "opening "
+    },
+    {
+     "id": "S4",
+     "question": "What is the device in Neo's body?",
+     "opened_at": "E13",
+     "payoff": "E16",
+     "trinity_at": "payoff"
+    },
+    {
+     "id": "S5",
+     "question": "Is Neo the prophesied One?",
+     "opened_at": "E23",
+     "payoff": "E38",
+     "trinity_at": "payoff"
+    },
+    {
+     "id": "S7",
+     "question": "Will the agents obtain the Zion access codes?",
+     "opened_at": "E31",
+     "payoff": "E33",
+     "trinity_at": "payoff"
+    },
+    {
+     "id": "S8",
+     "question": "Can Neo and Trinity rescue Morpheus?",
+     "opened_at": "E32",
+     "payoff": "E33",
+     "trinity_at": "opening payoff"
+    }
+   ],
+   "love_prophecy_coded_as_setup": false,
    "closure": 0.9091,
    "closure_after_adding_reveal": 0.9167,
    "max_existing_span": 0.439,
@@ -3579,6 +3786,23 @@
    "joint_share_of_trinity_events": 0.8889,
    "setups": 6,
    "setups_involving_trinity": 2,
+   "setups_involving_trinity_detail": [
+    {
+     "id": "S3",
+     "question": "Will Neo choose between his life and Morpheus's?",
+     "opened_at": "E17",
+     "payoff": "E25",
+     "trinity_at": "payoff"
+    },
+    {
+     "id": "S4",
+     "question": "Will Smith obtain Zion's access codes from Morpheus?",
+     "opened_at": "E23",
+     "payoff": "E25",
+     "trinity_at": "payoff"
+    }
+   ],
+   "love_prophecy_coded_as_setup": false,
    "closure": 0.8333,
    "closure_after_adding_reveal": 0.8571,
    "max_existing_span": 0.5152,
@@ -3602,6 +3826,37 @@
    "joint_share_of_trinity_events": 0.6364,
    "setups": 7,
    "setups_involving_trinity": 4,
+   "setups_involving_trinity_detail": [
+    {
+     "id": "S2",
+     "question": "Is Neo really the prophesied One?",
+     "opened_at": "E14",
+     "payoff": "E32",
+     "trinity_at": "payoff"
+    },
+    {
+     "id": "S3",
+     "question": "Will Neo have to choose between his life and Morpheus's?",
+     "opened_at": "E17",
+     "payoff": "E25",
+     "trinity_at": "payoff"
+    },
+    {
+     "id": "S4",
+     "question": "Will a fatal injury in the Matrix kill Neo?",
+     "opened_at": "E13",
+     "payoff": "E32",
+     "trinity_at": "payoff"
+    },
+    {
+     "id": "S5",
+     "question": "Will the Agents obtain Morpheus's Zion access codes?",
+     "opened_at": "E23",
+     "payoff": "E26",
+     "trinity_at": "payoff"
+    }
+   ],
+   "love_prophecy_coded_as_setup": false,
    "closure": 0.8571,
    "closure_after_adding_reveal": 0.875,
    "max_existing_span": 0.5429,
@@ -3624,6 +3879,37 @@
    "joint_share_of_trinity_events": 1.0,
    "setups": 9,
    "setups_involving_trinity": 4,
+   "setups_involving_trinity_detail": [
+    {
+     "id": "S1",
+     "question": "What is the Matrix?",
+     "opened_at": "E1",
+     "payoff": "E15",
+     "trinity_at": "opening "
+    },
+    {
+     "id": "S3",
+     "question": "What will come of the tracking device implanted in Neo?",
+     "opened_at": "E7",
+     "payoff": "E9",
+     "trinity_at": "payoff"
+    },
+    {
+     "id": "S6",
+     "question": "Will Smith obtain the Zion access codes from Morpheus?",
+     "opened_at": "E25",
+     "payoff": "E27",
+     "trinity_at": "payoff"
+    },
+    {
+     "id": "S7",
+     "question": "Can Neo rescue Morpheus?",
+     "opened_at": "E26",
+     "payoff": "E27",
+     "trinity_at": "opening payoff"
+    }
+   ],
+   "love_prophecy_coded_as_setup": false,
    "closure": 0.8889,
    "closure_after_adding_reveal": 0.9,
    "max_existing_span": 0.4865,
@@ -3647,6 +3933,23 @@
   "joint_share_of_trinity_events": 0.8889,
   "setups": 6,
   "setups_involving_trinity": 2,
+  "setups_involving_trinity_detail": [
+   {
+    "id": "S3",
+    "question": "Will Neo choose between his life and Morpheus's?",
+    "opened_at": "E17",
+    "payoff": "E25",
+    "trinity_at": "payoff"
+   },
+   {
+    "id": "S4",
+    "question": "Will Smith obtain Zion's access codes from Morpheus?",
+    "opened_at": "E23",
+    "payoff": "E25",
+    "trinity_at": "payoff"
+   }
+  ],
+  "love_prophecy_coded_as_setup": false,
   "closure": 0.8333,
   "closure_after_adding_reveal": 0.8571,
   "max_existing_span": 0.5152,

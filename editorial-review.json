@@ -1,0 +1,47 @@
+{
+  "manuscript_sha256": "f54a023f225cd7271787bd8df09e7c265b3278417b02543a015df18b708a6571",
+  "reviewed": "2026-12-02",
+  "reviewer": {
+    "tool": "codex",
+    "model": "gpt-6-astra",
+    "family": "openai"
+  },
+  "authors": [
+    {
+      "tool": "claude-code",
+      "model": "claude-opus-5-5",
+      "family": "anthropic"
+    }
+  ],
+  "full_read": true,
+  "argument_review": true,
+  "structure_review": true,
+  "voice_review": true,
+  "source_review": true,
+  "final_read": true,
+  "open_findings": {
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "notes": "All 12 findings are closed. Every non-metadata results block reproduced, recorded hashes matched, and nine tests passed. Twelve source verdicts were preserved unchanged and src-labatut was checked afresh. No new problems were found. The abstract has 249 words, the availability section supplies repository and dataset details, and no prohibited self-references or visual defects were found.",
+  "contribution": {
+    "verdict": "new result",
+    "assessment": "Relative to Sims et al.'s event ratio, the paper adds corpus-specific evidence about summary-source sensitivity and model agreement across 77 texts representing 29 works. Its contribution is the empirical audit; the categorical formulation restates established concepts, and the Neo/Trinity calculation is now appropriately limited to bookkeeping on existing annotations."
+  },
+  "reports": [
+    {
+      "path": "reviews/2026-11-referee-codex.json",
+      "sha256": "2691d16ad260e5ee99f669fa6edfc583bc3a1562426fbdbfda98b97bf4aa3776"
+    },
+    {
+      "path": "reviews/2026-11-closure-round1.json",
+      "sha256": "41b87e6a9ed9e561c387b7cdc3b1300a7b24efc63e9517fc9d036b9aaa43678d"
+    },
+    {
+      "path": "reviews/2026-11-closure-round2.json",
+      "sha256": "cdac0eb7ac04944bdc7214ad79d28924a358b7ba1809ca3713b28befafa63f93"
+    }
+  ],
+  "remaining": "No open findings recorded."
+}

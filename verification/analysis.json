@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "id": "analysis",
-  "started": "2026-12-02T18:15:41.220096+00:00",
-  "finished": "2026-12-02T18:15:46.727617+00:00",
+  "started": "2026-12-02T18:39:13.562019+00:00",
+  "finished": "2026-12-02T18:39:19.993519+00:00",
   "command": [
     "uv",
     "run",
@@ -39,12 +39,12 @@
     "simulation/pdcore/narrative.py": "6fc1881a0a770ead9b1e299a9ec78f295e08aed1449b7a5cfb50f8cd4dd46ccc",
     "simulation/pdcore/stats.py": "603a7fc273283bde453b2b08abe636e14dabf71d1eed1f4ae6c213899858ec5d",
     "simulation/pyproject.toml": "5c38ce531bfce3444e232166ebdfc97fd4176c91a1dc8e15230e802f457a989f",
-    "simulation/run_all.py": "f5c26dc6e4f1efb38aa7f31fec7209c4190c6373a2f25d9b5e95a4af2a1708f7",
+    "simulation/run_all.py": "636f8f777eafcbb024b92be4bbfe2cbee0ea5f4f500434bf6671da796d8b0e69",
     "simulation/tests/test_core.py": "568d28bb82b97cb4ee3b0d6e03c8c5af85a8aef1804d2bdda8a0884936ee12b6",
     "simulation/uv.lock": "22473447d2c4aae6a0535221e2b574d3784fa789d457c75e7472d049ae15d1b4",
     "simulation/works.json": "a3223781b5f88797235edc35bea541bde93eab9f94c76d3a44d8d9635bdfaa89"
   },
   "artifacts": {
-    "simulation/output/results.json": "7ca3ddec778e9d6598527f2974e7069a659fbab2db72f1aba8a8a1184a83d4b3"
+    "simulation/output/results.json": "8361d7d51688405cc52c20a56ecfffec9699712ee0e8612724c5c0ec9b25b430"
   }
 }
