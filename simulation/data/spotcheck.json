@@ -1,0 +1,19 @@
+{
+ "checked_by": "paper author (claude-opus-5-5 session, Claude Code), reading each primary coding against its frozen summary",
+ "date": "2026-12-02",
+ "rules": "An event is rejected if it fails the codebook definition (no change of story state, or a duplicate). An event is missed if the summary narrates a distinct state-changing occurrence that no coded event covers. A setup is rejected if no question is opened at its event. A payoff is disputed if the cited event does not answer the question. Missed setups are questions the summary visibly opens that the coding omits.",
+ "checks": [
+  {"work": "bb-s5e14", "source": "en_cur",
+   "rejected_events": [{"id": "E6", "reason": "Hank chiding Walt is speech that changes no state"}],
+   "missed_events": [{"text": "Walter Jr. calls the police", "reason": "merged into E25 with the tackle; a distinct occurrence"}],
+   "rejected_setups": [], "disputed_payoffs": [],
+   "missed_setups": [{"text": "Walt demands Jack carry out the hit on Jesse (will Jesse be killed?)", "answered_by": "E15"}]},
+  {"work": "matrix", "source": "en_cur",
+   "rejected_events": [],
+   "missed_events": [{"text": "Neo refuses to cooperate with the Agents", "reason": "decision acted on"},
+                     {"text": "Smith intercepts Neo", "reason": "distinct from the fight in E27"},
+                     {"text": "Neo escapes the Matrix at the end", "reason": "distinct from destroying Smith in E32"}],
+   "rejected_setups": [], "disputed_payoffs": [],
+   "missed_setups": []}
+ ]
+}

@@ -1,0 +1,261 @@
+# CSL references with stable IDs; cite using Pandoc [@id] syntax.
+# Identities checked against Crossref, DataCite, the ACL Anthology, OpenLibrary and the MediaWiki API (2 December 2026).
+references:
+  - id: reagan2016
+    type: article-journal
+    title: The emotional arcs of stories are dominated by six basic shapes
+    author:
+      - {family: Reagan, given: Andrew J.}
+      - {family: Mitchell, given: Lewis}
+      - {family: Kiley, given: Dilan}
+      - {family: Danforth, given: Christopher M.}
+      - {family: Dodds, given: Peter Sheridan}
+    container-title: EPJ Data Science
+    volume: "5"
+    issue: "1"
+    page: "31"
+    issued: {date-parts: [[2016]]}
+    DOI: 10.1140/epjds/s13688-016-0093-1
+  - id: bamman2013
+    type: paper-conference
+    title: Learning latent personas of film characters
+    author:
+      - {family: Bamman, given: David}
+      - {family: O'Connor, given: Brendan}
+      - {family: Smith, given: Noah A.}
+    container-title: "Proceedings of the 51st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+    publisher: Association for Computational Linguistics
+    publisher-place: Sofia, Bulgaria
+    page: 352-361
+    issued: {date-parts: [[2013]]}
+    URL: https://aclanthology.org/P13-1035/
+  - id: sims2019
+    type: paper-conference
+    title: Literary event detection
+    author:
+      - {family: Sims, given: Matthew}
+      - {family: Park, given: Jong Ho}
+      - {family: Bamman, given: David}
+    container-title: Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics
+    page: 3623-3634
+    issued: {date-parts: [[2019]]}
+    DOI: 10.18653/v1/P19-1353
+  - id: piper2021
+    type: paper-conference
+    title: Narrative theory for computational narrative understanding
+    author:
+      - {family: Piper, given: Andrew}
+      - {family: So, given: Richard Jean}
+      - {family: Bamman, given: David}
+    container-title: Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing
+    page: 298-311
+    issued: {date-parts: [[2021]]}
+    DOI: 10.18653/v1/2021.emnlp-main.26
+  - id: chambers2008
+    type: paper-conference
+    title: Unsupervised learning of narrative event chains
+    author:
+      - {family: Chambers, given: Nathanael}
+      - {family: Jurafsky, given: Dan}
+    container-title: "Proceedings of ACL-08: HLT"
+    publisher: Association for Computational Linguistics
+    publisher-place: Columbus, Ohio
+    page: 789-797
+    issued: {date-parts: [[2008]]}
+    URL: https://aclanthology.org/P08-1090/
+  - id: papalampidi2019
+    type: paper-conference
+    title: Movie plot analysis via turning point identification
+    author:
+      - {family: Papalampidi, given: Pinelopi}
+      - {family: Keller, given: Frank}
+      - {family: Lapata, given: Mirella}
+    container-title: Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)
+    page: 1707-1717
+    issued: {date-parts: [[2019]]}
+    DOI: 10.18653/v1/D19-1180
+  - id: boyd2020
+    type: article-journal
+    title: "The narrative arc: Revealing core narrative structures through text analysis"
+    author:
+      - {family: Boyd, given: Ryan L.}
+      - {family: Blackburn, given: Kate G.}
+      - {family: Pennebaker, given: James W.}
+    container-title: Science Advances
+    volume: "6"
+    issue: "32"
+    page: eaba2196
+    issued: {date-parts: [[2020]]}
+    DOI: 10.1126/sciadv.aba2196
+  - id: toubia2021
+    type: article-journal
+    title: How quantifying the shape of stories predicts their success
+    author:
+      - {family: Toubia, given: Olivier}
+      - {family: Berger, given: Jonah}
+      - {family: Eliashberg, given: Jehoshua}
+    container-title: Proceedings of the National Academy of Sciences
+    volume: "118"
+    issue: "26"
+    page: e2011695118
+    issued: {date-parts: [[2021]]}
+    DOI: 10.1073/pnas.2011695118
+  - id: wang2023
+    type: paper-conference
+    title: Improving pacing in long-form story planning
+    author:
+      - {family: Wang, given: Yichen}
+      - {family: Yang, given: Kevin}
+      - {family: Liu, given: Xiaoming}
+      - {family: Klein, given: Dan}
+    container-title: "Findings of the Association for Computational Linguistics: EMNLP 2023"
+    page: 10788-10845
+    issued: {date-parts: [[2023]]}
+    DOI: 10.18653/v1/2023.findings-emnlp.723
+  - id: ahuja2025
+    type: article
+    title: "Finding flawed fictions: Evaluating complex reasoning in language models via plot hole detection"
+    author:
+      - {family: Ahuja, given: Kabir}
+      - {family: Sclar, given: Melanie}
+      - {family: Tsvetkov, given: Yulia}
+    container-title: arXiv
+    number: "2504.11900"
+    issued: {date-parts: [[2025]]}
+    DOI: 10.48550/arXiv.2504.11900
+  - id: moretti2011
+    type: article-journal
+    title: Network theory, plot analysis
+    author:
+      - {family: Moretti, given: Franco}
+    container-title: New Left Review
+    volume: "68"
+    page: 80-102
+    issued: {date-parts: [[2011]]}
+    DOI: 10.64590/vko
+  - id: labatut2019
+    type: article-journal
+    title: Extraction and analysis of fictional character networks
+    author:
+      - {family: Labatut, given: Vincent}
+      - {family: Bost, given: Xavier}
+    container-title: ACM Computing Surveys
+    volume: "52"
+    issue: "5"
+    page: 1-40
+    issued: {date-parts: [[2019]]}
+    DOI: 10.1145/3344548
+  - id: trabasso1985
+    type: article-journal
+    title: Causal thinking and the representation of narrative events
+    author:
+      - {family: Trabasso, given: Tom}
+      - {family: van den Broek, given: Paul}
+    container-title: Journal of Memory and Language
+    volume: "24"
+    issue: "5"
+    page: 612-630
+    issued: {date-parts: [[1985]]}
+    DOI: 10.1016/0749-596X(85)90049-X
+  - id: lehnert1981
+    type: article-journal
+    title: Plot units and narrative summarization
+    author:
+      - {family: Lehnert, given: Wendy G.}
+    container-title: Cognitive Science
+    volume: "5"
+    issue: "4"
+    page: 293-331
+    issued: {date-parts: [[1981]]}
+    DOI: 10.1207/s15516709cog0504_1
+  - id: barthes1975
+    type: article-journal
+    title: An introduction to the structural analysis of narrative
+    author:
+      - {family: Barthes, given: Roland}
+    translator:
+      - {family: Duisit, given: Lionel}
+    container-title: New Literary History
+    volume: "6"
+    issue: "2"
+    page: 237-272
+    issued: {date-parts: [[1975]]}
+    DOI: 10.2307/468419
+  - id: carroll2007
+    type: article-journal
+    title: Narrative closure
+    author:
+      - {family: Carroll, given: Noël}
+    container-title: Philosophical Studies
+    volume: "135"
+    issue: "1"
+    page: 1-15
+    issued: {date-parts: [[2007]]}
+    DOI: 10.1007/s11098-007-9097-9
+  - id: genette1980
+    type: book
+    title: "Narrative discourse: An essay in method"
+    author:
+      - {family: Genette, given: Gérard}
+    translator:
+      - {family: Lewin, given: Jane E.}
+    publisher: Cornell University Press
+    publisher-place: Ithaca, NY
+    issued: {date-parts: [[1980]]}
+    ISBN: "9780801410994"
+  - id: maclane1978
+    type: book
+    title: Categories for the working mathematician
+    author:
+      - {family: Mac Lane, given: Saunders}
+    collection-title: Graduate Texts in Mathematics
+    collection-number: "5"
+    publisher: Springer
+    publisher-place: New York
+    issued: {date-parts: [[1978]]}
+    DOI: 10.1007/978-1-4757-4721-8
+  - id: shrout1979
+    type: article-journal
+    title: "Intraclass correlations: Uses in assessing rater reliability"
+    author:
+      - {family: Shrout, given: Patrick E.}
+      - {family: Fleiss, given: Joseph L.}
+    container-title: Psychological Bulletin
+    volume: "86"
+    issue: "2"
+    page: 420-428
+    issued: {date-parts: [[1979]]}
+    DOI: 10.1037/0033-2909.86.2.420
+  - id: gilardi2023
+    type: article-journal
+    title: ChatGPT outperforms crowd workers for text-annotation tasks
+    author:
+      - {family: Gilardi, given: Fabrizio}
+      - {family: Alizadeh, given: Meysam}
+      - {family: Kubli, given: Maël}
+    container-title: Proceedings of the National Academy of Sciences
+    volume: "120"
+    issue: "30"
+    page: e2305016120
+    issued: {date-parts: [[2023]]}
+    DOI: 10.1073/pnas.2305016120
+  - id: wpfilm2026
+    type: webpage
+    title: "Wikipedia:Manual of Style/Film"
+    author:
+      - {literal: Wikipedia contributors}
+    container-title: Wikipedia
+    note: Revision 1387086544, section Plot
+    URL: https://en.wikipedia.org/w/index.php?oldid=1387086544
+    issued: {date-parts: [[2026]]}
+    accessed: {date-parts: [[2026, 12, 2]]}
+  - id: wptv2026
+    type: webpage
+    title: "Wikipedia:Manual of Style/Television"
+    author:
+      - {literal: Wikipedia contributors}
+    container-title: Wikipedia
+    note: Revision 1386000484, section Plot section length
+    URL: https://en.wikipedia.org/w/index.php?oldid=1386000484
+    issued: {date-parts: [[2026]]}
+    accessed: {date-parts: [[2026, 12, 2]]}

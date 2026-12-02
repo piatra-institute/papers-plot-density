@@ -1,0 +1,271 @@
+[
+ {
+  "id": "dark-s3e7",
+  "label": "Dark: Between the Time",
+  "medium": "tv",
+  "en": null,
+  "de": null,
+  "episode": "Between the Time",
+  "lists": [
+   "List of Dark episodes",
+   "Dark (TV series)",
+   "Dark season 3"
+  ],
+  "series": "Dark (TV series)"
+ },
+ {
+  "id": "got-s6e10",
+  "label": "Game of Thrones: The Winds of Winter",
+  "medium": "tv",
+  "en": "The Winds of Winter (Game of Thrones)",
+  "de": null,
+  "episode": "The Winds of Winter",
+  "lists": [
+   "Game of Thrones season 6"
+  ],
+  "series": "Game of Thrones"
+ },
+ {
+  "id": "12m-s4e9",
+  "label": "12 Monkeys: One Minute More",
+  "medium": "tv",
+  "en": null,
+  "de": null,
+  "episode": "One Minute More",
+  "lists": [
+   "List of 12 Monkeys episodes",
+   "12 Monkeys (TV series)"
+  ],
+  "series": "12 Monkeys (TV series)"
+ },
+ {
+  "id": "aot-s4e20",
+  "label": "Attack on Titan: Memories of the Future",
+  "medium": "tv",
+  "en": null,
+  "de": null,
+  "episode": "Memories of the Future",
+  "lists": [
+   "Attack on Titan season 4",
+   "List of Attack on Titan episodes"
+  ],
+  "series": "Attack on Titan (TV series)",
+  "runtime_override": {
+   "minutes": 23.0,
+   "note": "series infobox lists 24 minutes for seasons 1-2 and 23 minutes for seasons 3-4; the season-4 value is used"
+  }
+ },
+ {
+  "id": "bsg-s4e15",
+  "label": "Battlestar Galactica: No Exit",
+  "medium": "tv",
+  "en": "No Exit (Battlestar Galactica)",
+  "de": null,
+  "episode": "No Exit",
+  "lists": [
+   "Battlestar Galactica season 4"
+  ],
+  "series": "Battlestar Galactica (2004 TV series)"
+ },
+ {
+  "id": "aos-s1e17",
+  "label": "Agents of S.H.I.E.L.D.: Turn, Turn, Turn",
+  "medium": "tv",
+  "en": "Turn, Turn, Turn (Agents of S.H.I.E.L.D.)",
+  "de": null,
+  "episode": "Turn, Turn, Turn",
+  "lists": [
+   "Agents of S.H.I.E.L.D. season 1"
+  ],
+  "series": "Agents of S.H.I.E.L.D."
+ },
+ {
+  "id": "lost-s5e16",
+  "label": "Lost: The Incident",
+  "medium": "tv",
+  "en": "The Incident (Lost)",
+  "de": null,
+  "episode": "The Incident",
+  "lists": [
+   "Lost season 5"
+  ],
+  "series": "Lost (TV series)"
+ },
+ {
+  "id": "bb-s5e14",
+  "label": "Breaking Bad: Ozymandias",
+  "medium": "tv",
+  "en": "Ozymandias (Breaking Bad)",
+  "de": null,
+  "episode": "Ozymandias",
+  "lists": [
+   "Breaking Bad season 5"
+  ],
+  "series": "Breaking Bad"
+ },
+ {
+  "id": "tgp-s2e2",
+  "label": "The Good Place: Dance Dance Resolution",
+  "medium": "tv",
+  "en": null,
+  "de": null,
+  "episode": "Dance Dance Resolution",
+  "lists": [
+   "The Good Place season 2"
+  ],
+  "series": "The Good Place"
+ },
+ {
+  "id": "mrr-s1e8",
+  "label": "Mr. Robot: eps1.7_wh1ter0se.m4v",
+  "medium": "tv",
+  "en": "Eps1.7 wh1ter0se.m4v",
+  "de": null,
+  "episode": "eps1.7_wh1ter0se.m4v",
+  "lists": [
+   "List of Mr. Robot episodes",
+   "Mr. Robot"
+  ],
+  "series": "Mr. Robot"
+ },
+ {
+  "id": "matrix",
+  "label": "The Matrix",
+  "medium": "film",
+  "en": "The Matrix",
+  "de": "Matrix (Film)"
+ },
+ {
+  "id": "memento",
+  "label": "Memento",
+  "medium": "film",
+  "en": "Memento (film)",
+  "de": "Memento (Film)"
+ },
+ {
+  "id": "prestige",
+  "label": "The Prestige",
+  "medium": "film",
+  "en": "The Prestige",
+  "de": "Prestige – Die Meister der Magie"
+ },
+ {
+  "id": "primer",
+  "label": "Primer",
+  "medium": "film",
+  "en": "Primer (film)",
+  "de": "Primer (Film)"
+ },
+ {
+  "id": "arrival",
+  "label": "Arrival",
+  "medium": "film",
+  "en": "Arrival (film)",
+  "de": "Arrival (Film)"
+ },
+ {
+  "id": "predestination",
+  "label": "Predestination",
+  "medium": "film",
+  "en": "Predestination (film)",
+  "de": "Predestination"
+ },
+ {
+  "id": "coherence",
+  "label": "Coherence",
+  "medium": "film",
+  "en": "Coherence (film)",
+  "de": "Coherence (Film)"
+ },
+ {
+  "id": "inception",
+  "label": "Inception",
+  "medium": "film",
+  "en": "Inception",
+  "de": "Inception"
+ },
+ {
+  "id": "fightclub",
+  "label": "Fight Club",
+  "medium": "film",
+  "en": "Fight Club",
+  "de": "Fight Club (Film)"
+ },
+ {
+  "id": "handmaiden",
+  "label": "The Handmaiden",
+  "medium": "film",
+  "en": "The Handmaiden",
+  "de": "Die Taschendiebin"
+ },
+ {
+  "id": "musil",
+  "label": "The Man Without Qualities",
+  "medium": "prose",
+  "en": "The Man Without Qualities",
+  "de": "Der Mann ohne Eigenschaften"
+ },
+ {
+  "id": "ulysses",
+  "label": "Ulysses",
+  "medium": "prose",
+  "en": "Ulysses (novel)",
+  "de": "Ulysses"
+ },
+ {
+  "id": "proust",
+  "label": "In Search of Lost Time",
+  "medium": "prose",
+  "en": "In Search of Lost Time",
+  "de": "Auf der Suche nach der verlorenen Zeit"
+ },
+ {
+  "id": "karamazov",
+  "label": "The Brothers Karamazov",
+  "medium": "prose",
+  "en": "The Brothers Karamazov",
+  "de": "Die Brüder Karamasow"
+ },
+ {
+  "id": "absalom",
+  "label": "Absalom, Absalom!",
+  "medium": "prose",
+  "en": "Absalom, Absalom!",
+  "de": "Absalom, Absalom!"
+ },
+ {
+  "id": "gravity",
+  "label": "Gravity's Rainbow",
+  "medium": "prose",
+  "en": "Gravity's Rainbow",
+  "de": "Die Enden der Parabel"
+ },
+ {
+  "id": "recognitions",
+  "label": "The Recognitions",
+  "medium": "prose",
+  "en": "The Recognitions",
+  "de": "Die Fälschung der Welt"
+ },
+ {
+  "id": "solitude",
+  "label": "One Hundred Years of Solitude",
+  "medium": "prose",
+  "en": "One Hundred Years of Solitude",
+  "de": "Hundert Jahre Einsamkeit"
+ },
+ {
+  "id": "margarita",
+  "label": "The Master and Margarita",
+  "medium": "prose",
+  "en": "The Master and Margarita",
+  "de": "Der Meister und Margarita"
+ },
+ {
+  "id": "forking",
+  "label": "The Garden of Forking Paths",
+  "medium": "prose",
+  "en": "The Garden of Forking Paths",
+  "de": "Der Garten der Pfade, die sich verzweigen"
+ }
+]

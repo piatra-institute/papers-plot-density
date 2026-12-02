@@ -1,0 +1,31 @@
+slug: plot-density
+checks: 2026-11
+coined_terms: []
+web_slug: plot-density
+title: 'Plot Density: Events and Closure in Public Plot Summaries'
+header: PLOT DENSITY
+created: 2026-12
+date: December 2026
+paper_dir: paper
+has_simulation: true
+claims_target: claims.yaml
+genre: measurement study with formal definitions
+repo: git@github.com:piatra-institute/papers-plot-density.git
+github: https://github.com/piatra-institute/papers-plot-density
+status: built
+abstract: Comparisons of plot density are usually made by impression. We define plot density and closure
+  precisely and test whether they can be measured from public plot summaries. A narrative is a sequence
+  of events generating a path category on story states; each setup opens a question whose status is a
+  functor to the order unraised, open, answered; closure is the share of opened questions answered within
+  the work. We froze 77 Wikipedia plot texts covering 29 television episodes, films and works of prose
+  fiction, and coded events and setup-payoff pairs with a pinned language model, a second model and a
+  retest. Event counts were reliable (intraclass correlation 0.86 between models, 0.87 on retest); closure
+  was less so (0.69 and 0.82). Event counts grew with summary length, with an elasticity of 0.54 across
+  different English summaries of the same work. For screen works, summary words per minute of runtime
+  accounted for 77% of the variance of log events per minute, and the densest episode changed with source
+  and coder, giving 3 different answers across 5 variants. Density and closure showed no association within
+  medium (weighted Spearman 0.00); the negative association across screen works came from serial episodes
+  (mean closure 0.55) versus films (0.87). Identifying Neo with Trinity in The Matrix would add one late-closing
+  question and require rewriting 8 of the 9 summary events involving Trinity. Summaries rank works by
+  editors' word budgets; density in the works themselves needs scene-level annotation of screenplays or
+  full texts.

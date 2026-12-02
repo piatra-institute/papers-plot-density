@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "analysis",
+  "started": "2026-12-02T18:15:41.220096+00:00",
+  "finished": "2026-12-02T18:15:46.727617+00:00",
+  "command": [
+    "uv",
+    "run",
+    "python",
+    "run_all.py"
+  ],
+  "cwd": "simulation",
+  "runtime": {
+    "scope": "recorder",
+    "python": "3.14.3 (main, Mar 25 2026, 03:28:18) [Clang 22.1.1 ]",
+    "platform": "macOS-15.1-arm64-arm-64bit-Mach-O"
+  },
+  "execution_result": null,
+  "execution": {
+    "status": "PASS",
+    "exit_code": 0,
+    "detail": "command completed"
+  },
+  "input_scope": "execution-v1",
+  "additional_inputs": [
+    "simulation/data/corpus/manifest.json",
+    "simulation/data/corpus/runtimes.json",
+    "simulation/data/coding/coding-manifest.json",
+    "simulation/data/spotcheck.json"
+  ],
+  "inputs": {
+    "simulation/code_events.py": "f491eb98a75f0d505c79c8451f12d3ed2f0714d8cbb45d5d310662573c0fab6f",
+    "simulation/data/coding/coding-manifest.json": "9f6c1d2733bd50785ef5cafdf078e44c796b67524c0c2d13515555c86a4fcd7b",
+    "simulation/data/corpus/manifest.json": "eb1dd81ee87abaa8a0c865a01a89ae34cd95a4f6b90d0b13a5a8b8a89b23d6d5",
+    "simulation/data/corpus/runtimes.json": "4ec4cc6215798d627a334cbc94953ceb534d4edafce175c37b366157061f8529",
+    "simulation/data/spotcheck.json": "3e488bd6fadf2b8b4ad53b676c392ee0c5bdb2959d001a1d86c9c45e0046fb82",
+    "simulation/fetch_corpus.py": "375b156eacc6095a6b27a787fce6b54bc0d06c09e87a97be5f60a20252a1f27b",
+    "simulation/pdcore/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "simulation/pdcore/narrative.py": "6fc1881a0a770ead9b1e299a9ec78f295e08aed1449b7a5cfb50f8cd4dd46ccc",
+    "simulation/pdcore/stats.py": "603a7fc273283bde453b2b08abe636e14dabf71d1eed1f4ae6c213899858ec5d",
+    "simulation/pyproject.toml": "5c38ce531bfce3444e232166ebdfc97fd4176c91a1dc8e15230e802f457a989f",
+    "simulation/run_all.py": "f5c26dc6e4f1efb38aa7f31fec7209c4190c6373a2f25d9b5e95a4af2a1708f7",
+    "simulation/tests/test_core.py": "568d28bb82b97cb4ee3b0d6e03c8c5af85a8aef1804d2bdda8a0884936ee12b6",
+    "simulation/uv.lock": "22473447d2c4aae6a0535221e2b574d3784fa789d457c75e7472d049ae15d1b4",
+    "simulation/works.json": "a3223781b5f88797235edc35bea541bde93eab9f94c76d3a44d8d9635bdfaa89"
+  },
+  "artifacts": {
+    "simulation/output/results.json": "7ca3ddec778e9d6598527f2974e7069a659fbab2db72f1aba8a8a1184a83d4b3"
+  }
+}

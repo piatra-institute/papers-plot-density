@@ -1,0 +1,31 @@
+{
+ "runs": [
+  {
+   "model": "claude-sonnet-5-5",
+   "pass": "main",
+   "effort": "low",
+   "cli": "2.1.334 (Claude Code)",
+   "sources": [
+    "en_cur",
+    "en_list"
+   ],
+   "only": null,
+   "system_prompt": "You are a careful annotator of narrative structure. You apply the codebook you are given exactly, you use only the text provided, and you reply with a single JSON object and nothing else.",
+   "codebook_sha256": "6a0d5c3c020ab5c254e53a9db5e76a9d9df5303ce882bc9902440cd642650c99",
+   "flags": [
+    "--tools",
+    "",
+    "--output-format",
+    "json",
+    "--no-session-persistence",
+    "--setting-sources",
+    "",
+    "--strict-mcp-config",
+    "--effort",
+    "low"
+   ],
+   "n_jobs": 35,
+   "finished_utc": "2026-12-02T18:09:05.116469+00:00"
+  }
+ ]
+}

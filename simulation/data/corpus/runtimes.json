@@ -1,0 +1,167 @@
+{
+ "dark-s3e7": {
+  "page": "Dark (TV series)",
+  "revid": 1386789048,
+  "field": "44\u201373 minutes",
+  "minutes": 58.5,
+  "method": "series infobox (nominal episode length)"
+ },
+ "got-s6e10": {
+  "qid": "Q24707474",
+  "lastrevid": 2566497922,
+  "minutes_all": [
+   68.0
+  ],
+  "minutes": 68.0,
+  "method": "wikidata P2047"
+ },
+ "12m-s4e9": {
+  "page": "12 Monkeys (TV series)",
+  "revid": 1387185633,
+  "field": "41\u201349 minutes",
+  "minutes": 45.0,
+  "method": "series infobox (nominal episode length)"
+ },
+ "aot-s4e20": {
+  "page": "Attack on Titan (TV series)",
+  "revid": 1389127499,
+  "field": "{{UBL|24 minutes ({{Abbr|S1\u20132|Seasons 1\u20132}})|23 minutes ({{Abbr|S3\u20134|Seasons 3\u20134}}){{efn|Includes the episodic version o",
+  "minutes": 23.0,
+  "method": "manual reading of the infobox field: series infobox lists 24 minutes for seasons 1-2 and 23 minutes for seasons 3-4; the season-4 value is used"
+ },
+ "bsg-s4e15": {
+  "page": "Battlestar Galactica (2004 TV series)",
+  "revid": 1388535016,
+  "field": "44 minutes",
+  "minutes": 44.0,
+  "method": "series infobox (nominal episode length)"
+ },
+ "aos-s1e17": {
+  "page": "Turn, Turn, Turn (Agents of S.H.I.E.L.D.)",
+  "revid": 1336735367,
+  "field": "42 minutes",
+  "minutes": 42.0,
+  "method": "episode infobox"
+ },
+ "lost-s5e16": {
+  "page": "The Incident (Lost)",
+  "revid": 1388380932,
+  "field": "86 minutes",
+  "minutes": 86.0,
+  "method": "episode infobox"
+ },
+ "bb-s5e14": {
+  "qid": "Q15015260",
+  "lastrevid": 2572676405,
+  "minutes_all": [
+   47.0
+  ],
+  "minutes": 47.0,
+  "method": "wikidata P2047"
+ },
+ "tgp-s2e2": {
+  "page": "The Good Place",
+  "revid": 1388605561,
+  "field": "22 minutes",
+  "minutes": 22.0,
+  "method": "series infobox (nominal episode length)"
+ },
+ "mrr-s1e8": {
+  "page": "Eps1.7 wh1ter0se.m4v",
+  "revid": 1383581282,
+  "field": "45 minutes",
+  "minutes": 45.0,
+  "method": "episode infobox"
+ },
+ "matrix": {
+  "qid": "Q83495",
+  "lastrevid": 2573922910,
+  "minutes_all": [
+   136.0
+  ],
+  "minutes": 136.0,
+  "method": "wikidata P2047"
+ },
+ "memento": {
+  "qid": "Q190525",
+  "lastrevid": 2576432684,
+  "minutes_all": [
+   113.0
+  ],
+  "minutes": 113.0,
+  "method": "wikidata P2047"
+ },
+ "prestige": {
+  "qid": "Q46551",
+  "lastrevid": 2570982013,
+  "minutes_all": [
+   125.0
+  ],
+  "minutes": 125.0,
+  "method": "wikidata P2047"
+ },
+ "primer": {
+  "qid": "Q1434995",
+  "lastrevid": 2566748323,
+  "minutes_all": [
+   77.0
+  ],
+  "minutes": 77.0,
+  "method": "wikidata P2047"
+ },
+ "arrival": {
+  "qid": "Q20382729",
+  "lastrevid": 2574184622,
+  "minutes_all": [
+   116.0
+  ],
+  "minutes": 116.0,
+  "method": "wikidata P2047"
+ },
+ "predestination": {
+  "qid": "Q17014394",
+  "lastrevid": 2573913033,
+  "minutes_all": [
+   97.0
+  ],
+  "minutes": 97.0,
+  "method": "wikidata P2047"
+ },
+ "coherence": {
+  "qid": "Q17150929",
+  "lastrevid": 2573903589,
+  "minutes_all": [
+   87.0
+  ],
+  "minutes": 87.0,
+  "method": "wikidata P2047"
+ },
+ "inception": {
+  "qid": "Q25188",
+  "lastrevid": 2576301381,
+  "minutes_all": [
+   148.0
+  ],
+  "minutes": 148.0,
+  "method": "wikidata P2047"
+ },
+ "fightclub": {
+  "qid": "Q190050",
+  "lastrevid": 2576432627,
+  "minutes_all": [
+   139.0
+  ],
+  "minutes": 139.0,
+  "method": "wikidata P2047"
+ },
+ "handmaiden": {
+  "qid": "Q20444585",
+  "lastrevid": 2573257603,
+  "minutes_all": [
+   145.0,
+   168.0
+  ],
+  "minutes": 145.0,
+  "method": "wikidata P2047"
+ }
+}

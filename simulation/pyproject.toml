@@ -1,0 +1,9 @@
+[project]
+name = "plot-density"
+version = "1.0.0"
+description = "Plot density and closure measured on coded public plot summaries of thirty works"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==2.0.2", "matplotlib==3.9.2", "pytest==8.3.3"]
+
+[tool.uv]
+package = false

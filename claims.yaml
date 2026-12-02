@@ -1,0 +1,1649 @@
+schema: 1
+coverage: pending
+reviewed_manuscript_sha256: null
+claims:
+- id: abs-texts
+  kind: computation
+  passage: We froze 77 Wikipedia plot texts covering 29 television episodes, films and works of prose fiction, and coded events and setup-payoff pairs with a pinned language model, a second model and a retest.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/texts_total
+    reported: '77'
+    units: texts
+    conditions: frozen corpus, all four sources
+- id: abs-works
+  kind: computation
+  passage: We froze 77 Wikipedia plot texts covering 29 television episodes, films and works of prose fiction, and coded events and setup-payoff pairs with a pinned language model, a second model and a retest.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/works_with_text
+    reported: '29'
+    units: works
+    conditions: works with at least one fetched plot text
+- id: abs-rel-second_model-events_icc
+  kind: computation
+  passage: Event counts were reliable (intraclass correlation 0.86 between models, 0.87 on retest); closure was less so (0.69 and 0.82).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/events_icc
+    reported: '0.86'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: same texts, primary versus second model or primary retest
+- id: abs-rel-retest-events_icc
+  kind: computation
+  passage: Event counts were reliable (intraclass correlation 0.86 between models, 0.87 on retest); closure was less so (0.69 and 0.82).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/retest/events_icc
+    reported: '0.87'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: same texts, primary versus second model or primary retest
+- id: abs-rel-second_model-closure_icc
+  kind: computation
+  passage: Event counts were reliable (intraclass correlation 0.86 between models, 0.87 on retest); closure was less so (0.69 and 0.82).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/closure_icc
+    reported: '0.69'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: same texts, primary versus second model or primary retest
+- id: abs-rel-retest-closure_icc
+  kind: computation
+  passage: Event counts were reliable (intraclass correlation 0.86 between models, 0.87 on retest); closure was less so (0.69 and 0.82).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/retest/closure_icc
+    reported: '0.82'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: same texts, primary versus second model or primary retest
+- id: abs-elasticity
+  kind: computation
+  passage: Event counts grew with summary length, with an elasticity of 0.54 across different English summaries of the same work.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/within_works_english/elasticity
+    reported: '0.54'
+    decimals: 2
+    units: log-log slope
+    conditions: within-work, English texts, primary coder
+- id: abs-variance
+  kind: computation
+  passage: For screen works, summary words per minute of runtime accounted for 77% of the variance of log events per minute, and the densest episode changed with source and coder, giving 3 different answers across 5 variants.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/variance_share_words_per_minute
+    reported: 77%
+    scale: 100
+    decimals: 0
+    units: percent of variance
+    conditions: 19 screen works, primary coder
+- id: abs-winners
+  kind: computation
+  passage: For screen works, summary words per minute of runtime accounted for 77% of the variance of log events per minute, and the densest episode changed with source and coder, giving 3 different answers across 5 variants.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/tv_distinct_winners
+    reported: '3'
+    units: episodes
+    conditions: coder by English source variants
+- id: abs-variants
+  kind: computation
+  passage: For screen works, summary words per minute of runtime accounted for 77% of the variance of log events per minute, and the densest episode changed with source and coder, giving 3 different answers across 5 variants.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/tv_variants
+    reported: '5'
+    units: variants
+    conditions: coder by English source combinations with at least three episodes
+- id: abs-strat
+  kind: computation
+  passage: Density and closure showed no association within medium (weighted Spearman 0.00); the negative association across screen works came from serial episodes (mean closure 0.55) versus films (0.87).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/stratified_events_per_100_words/weighted_within_medium_spearman
+    reported: '0.00'
+    decimals: 2
+    units: Spearman rho
+    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+- id: abs-tv-closure
+  kind: computation
+  passage: Density and closure showed no association within medium (weighted Spearman 0.00); the negative association across screen works came from serial episodes (mean closure 0.55) versus films (0.87).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /closure_by_medium/tv_mean
+    reported: '0.55'
+    decimals: 2
+    units: closure share
+    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+- id: abs-film-closure
+  kind: computation
+  passage: Density and closure showed no association within medium (weighted Spearman 0.00); the negative association across screen works came from serial episodes (mean closure 0.55) versus films (0.87).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /closure_by_medium/film_mean
+    reported: '0.87'
+    decimals: 2
+    units: closure share
+    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+- id: abs-joint
+  kind: computation
+  passage: Identifying Neo with Trinity in The Matrix would add one late-closing question and require rewriting 8 of the 9 summary events involving Trinity.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_primary/joint_events
+    reported: '8'
+    units: events
+    conditions: The Matrix, current English section, primary coder
+- id: abs-trinity
+  kind: computation
+  passage: Identifying Neo with Trinity in The Matrix would add one late-closing question and require rewriting 8 of the 9 summary events involving Trinity.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_primary/trinity_events
+    reported: '9'
+    units: events
+    conditions: The Matrix, current English section, primary coder
+- id: abs-interp
+  kind: interpretation
+  passage: Summaries rank works by editors' word budgets; density in the works themselves needs scene-level annotation of screenplays or full texts.
+  rationale: Summarizes the length, runtime and source-stability results; the remedy is a methodological recommendation, not a tested result.
+- id: abs-def
+  kind: definition
+  passage: A narrative is a sequence of events generating a path category on story states; each setup opens a question whose status is a functor to the order unraised, open, answered; closure is the share of opened questions answered within the work.
+  rationale: Compressed statement of the definitions section.
+- id: abs-neo-question
+  kind: interpretation
+  passage: Identifying Neo with Trinity in The Matrix would add one late-closing question and require rewriting 8 of the 9 summary events involving Trinity.
+  rationale: The one added question is the concealed identity; see the rewrite section.
+- id: bb-words-cur
+  kind: computation
+  passage: The English Wikipedia article on the Breaking Bad episode "Ozymandias" currently summarizes its plot in 394 words.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /table/21/words
+    reported: '394'
+    units: words
+    conditions: current revision plot section
+- id: bb-words-old
+  kind: computation
+  passage: In December 2016 the same section ran to 820 words, and the episode table in the season article gives it 208 words.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /table/56/words
+    reported: '820'
+    units: words
+    conditions: revision current on 1 December 2016
+- id: bb-words-list
+  kind: computation
+  passage: In December 2016 the same section ran to 820 words, and the episode table in the season article gives it 208 words.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /table/47/words
+    reported: '208'
+    units: words
+    conditions: episode table in the season article
+- id: bb-events-cur
+  kind: computation
+  passage: Coded by one procedure, the three texts contain 31, 35 and 19 events.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /table/21/events
+    reported: '31'
+    units: events
+    conditions: primary coder, current section
+- id: bb-events-old
+  kind: computation
+  passage: Coded by one procedure, the three texts contain 31, 35 and 19 events.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /table/56/events
+    reported: '35'
+    units: events
+    conditions: primary coder, 2016 section
+- id: bb-events-list
+  kind: computation
+  passage: Coded by one procedure, the three texts contain 31, 35 and 19 events.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /table/47/events
+    reported: '19'
+    units: events
+    conditions: primary coder, episode table
+- id: design-overview
+  kind: interpretation
+  passage: 'A measurement needs three things: a definition of what is counted, an instrument that counts it reliably, and evidence that the count reflects the work. This paper supplies the first two and tests the third. It defines plot density and closure on a graph model of narrative, codes thirty works from public plot summaries with language models, measures the reliability of the coding, and asks whether the resulting density is a property of the works or of the summaries. It then tests a specific conjecture, that dense plots leave more setups unresolved, and analyses one proposed rewrite of The Matrix as a graph operation.'
+  rationale: 'States the paper''s design: definitions, instrument and test of validity. The number words are structural.'
+- id: def-events
+  kind: definition
+  passage: 'A summary narrates events $e_1, \dots, e_n$ in its own order. Let $S_0$ be the story state before the first narrated event and $S_i$ the state after $e_i$. Each event is an arrow $e_i : S_{i-1} \to S_i$ of a directed graph $G$ whose vertices are the states. The free category on $G$ has the states as objects and the finite paths of events as arrows, with concatenation as composition and empty paths as identities [@maclane1978]. For a linear sequence of events this category is thin: between $S_i$ and $S_j$ there is exactly one arrow when $i \le j$ and none otherwise, so it is the total order on $\{0, \dots, n\}$. An event, for counting, is a narrated occurrence that changes the story world: an action with an outcome, a decision acted on or announced, a revelation that changes what a character or the reader knows, or a change of relationship, possession, physical state or life. Standing descriptions, traits, commentary and backstory reported as background are not events.'
+  rationale: Defines states, events and the path category; standard free-category construction (Mac Lane).
+- id: def-deps
+  kind: definition
+  passage: A dependency arc $(i, j)$ with $i < j$ records that $e_j$ would not occur, or would occur differently, without $e_i$. The arcs form a directed acyclic graph on events, the causal network of @trabasso1985 restricted to what a summary states.
+  rationale: Defines dependency arcs as in causal-network models of narrative.
+- id: def-questions
+  kind: definition
+  passage: Let $Q$ be the three-element order $u < o < a$ (unraised, open, answered), viewed as a thin category. A narrative question $q$ assigns to each state its status $F_q(S_i) \in Q$, monotone in $i$. A monotone map between orders is a functor between the corresponding thin categories, so $F_q$ is a functor from the path category to $Q$. The setup of $q$ is the event at which $F_q$ first reaches $o$; its payoff is the event at which $F_q$ first reaches $a$. A question is closed in the narrative when $F_q(S_n) = a$ and open when $F_q(S_n) = o$. Questions with $F_q(S_0) = o$ are inherited from before the text begins, as in a serial episode.
+  rationale: Defines question status as a functor to a three-element order; monotone maps between orders are functors.
+- id: def-measures
+  kind: definition
+  passage: 'Plot density per unit of text is $n/W$, events per word of summary, reported per 100 words. Plot density per unit of time is $n/T$, where $T$ is the runtime in minutes, the duration of the telling in Genette''s terms and not the time span of the story world [@genette1980]. Closure is $\kappa = |\{q : F_q(S_n) = a\}| \, / \, |\{q : F_q(S_0) = u,\ F_q(S_n) \ge o\}|$, the share of questions opened within the text that are answered within it. A setup with no payoff corresponds to what the conversation that prompted this study called an unfixed morphism.'
+  rationale: Defines density per text and per runtime and closure.
+- id: def-commute
+  kind: interpretation
+  passage: Every directed graph generates a free category, so having one says nothing about a story's quality. In a thin category every diagram commutes, so for a linear sequence of events commutativity carries no information; the content of closure lies entirely in the functors $F_q$. Commutativity becomes a substantive question only when a narrative presents two different paths between the same states, as with alternative timelines in Primer or competing accounts in Absalom, Absalom!, where the work may or may not require the paths to agree. The coding below does not record branching, so these cases are reduced to the order in which the summary narrates them.
+  rationale: States the limits of the categorical vocabulary for linear sequences.
+- id: def-identity
+  kind: assumption
+  passage: The identity $n/T = (n/W)(W/T)$ organizes the empirical question. Events per minute of runtime is the product of events per summary word, which may reflect the work, and summary words per minute, which reflects how much space an editor gave the work. Wikipedia's guidelines ask for film plot summaries of 400 to 700 words [@wpfilm2026], at most 400 words for an episode article and at most 200 words per episode in an episode table [@wptv2026]. If summaries of fixed length were written for works of different runtimes, $W/T$ would vary with $1/T$ and density per minute would rank works mainly by their brevity.
+  rationale: The decomposition is an algebraic identity; the brevity consequence assumes fixed summary budgets.
+- id: src-wpfilm
+  kind: source
+  passage: Wikipedia's guidelines ask for film plot summaries of 400 to 700 words [@wpfilm2026], at most 400 words for an episode article and at most 200 words per episode in an episode table [@wptv2026].
+  evidence:
+    citation_id: wpfilm2026
+    locator: section Plot (revision 1387086544)
+    depth: fulltext
+    verified: false
+    verification_note: Read the Plot section of the guideline through the MediaWiki API on 2 December 2026.
+    quote: Plot summaries for feature films should be between 400 and 700 words.
+- id: src-wptv
+  kind: source
+  passage: Wikipedia's guidelines ask for film plot summaries of 400 to 700 words [@wpfilm2026], at most 400 words for an episode article and at most 200 words per episode in an episode table [@wptv2026].
+  evidence:
+    citation_id: wptv2026
+    locator: section Plot section length (revision 1386000484)
+    depth: fulltext
+    verified: false
+    verification_note: Read the Plot section length section through the MediaWiki API on 2 December 2026.
+    quote: Episode articles should have a prose plot summary of no more than 400 words.
+- id: src-reagan
+  kind: source
+  passage: '@reagan2016 classified the emotional trajectories of Project Gutenberg fiction into six basic arcs.'
+  evidence:
+    citation_id: reagan2016
+    locator: abstract
+    depth: abstract
+    verified: false
+    verification_note: 'Abstract read via OpenAlex: six core emotional arcs from 1,327 Gutenberg stories.'
+- id: src-boyd
+  kind: source
+  passage: '@boyd2020 measured staging, plot progression and cognitive tension with word categories across tens of thousands of narratives.'
+  evidence:
+    citation_id: boyd2020
+    locator: abstract
+    depth: abstract
+    verified: false
+    verification_note: 'Abstract read via OpenAlex: staging, plot progression and cognitive tension across about 40,000 traditional narratives.'
+- id: src-toubia
+  kind: source
+  passage: '@toubia2021 represented texts as paths through a semantic embedding space and defined their speed, volume and circuitousness; their speed is the closest existing quantity to plot density, but it measures distance travelled in embedding space, not counted events.'
+  evidence:
+    citation_id: toubia2021
+    locator: abstract
+    depth: abstract
+    verified: false
+    verification_note: 'Abstract read via OpenAlex: texts as paths in a semantic space; measures of the path; movies, TV shows and papers. The names speed, volume and circuitousness are from the paper''s framing; the abstract describes features of the semantic path.'
+- id: src-wang
+  kind: source
+  passage: '@wang2023 treated pacing in story generation as the concreteness of outline events, which is the granularity problem that a summary''s word budget introduces.'
+  evidence:
+    citation_id: wang2023
+    locator: abstract
+    depth: abstract
+    verified: false
+    verification_note: 'Abstract read via OpenAlex: a concreteness evaluator controls pacing in outline generation.'
+- id: src-labatut
+  kind: source
+  passage: Graph methods in the field are mostly character networks, in which vertices are characters and edges are interactions [@moretti2011;
+  evidence:
+    citation_id: labatut2019
+    locator: abstract
+    depth: abstract
+    verified: false
+    verification_note: 'Abstract read via OpenAlex: character networks with characters as vertices and interactions as edges. Moretti 2011 identity only.'
+- id: src-sims
+  kind: source
+  passage: '@sims2019 annotated events depicted as taking place in novels, with a best detector at an F1 of 73.9.'
+  evidence:
+    citation_id: sims2019
+    locator: abstract
+    depth: abstract
+    verified: false
+    verification_note: 'Abstract read via OpenAlex: dataset of literary events; best model F1 73.9.'
+- id: src-papalampidi
+  kind: source
+  passage: '@papalampidi2019 annotated turning points in film synopses and projected them onto screenplay scenes, and @bamman2013 built a model of film characters on Wikipedia plot summaries, which established those summaries as a research corpus.'
+  evidence:
+    citation_id: papalampidi2019
+    locator: abstract
+    depth: abstract
+    verified: false
+    verification_note: Abstract read via OpenAlex for the turning-point part. The Bamman et al. clause rests on the ACL Anthology record (identity) and is not verified here.
+- id: src-ahuja
+  kind: source
+  passage: A related computational task is plot-hole detection, which @ahuja2025 benchmarked for language models; a plot hole is an inconsistency in a story's world, and an unanswered question is a different object.
+  evidence:
+    citation_id: ahuja2025
+    locator: abstract
+    depth: abstract
+    verified: false
+    verification_note: 'Abstract read via Semantic Scholar: plot holes as inconsistencies in a story''s internal logic; FlawedFictions benchmark.'
+- id: novelty
+  kind: interpretation
+  passage: 'We have not found prior work that counts events and setup-payoff closure across television, film and prose from public summaries, measures the reliability of that coding, or tests whether summary-based density survives a change of summary. Those three steps are what this paper adds. It does not add a new formalism: the definitions above restate causal networks and erotetic closure in categorical form.'
+  rationale: Novelty is claimed against the verified works above after Crossref, arXiv and OpenAlex checks; three steps are listed.
+- id: src-gilardi
+  kind: source
+  passage: Language-model annotation has outperformed crowd workers on several classification tasks [@gilardi2023], and the present results show that its reliability differs between tasks applied to the same texts.
+  evidence:
+    citation_id: gilardi2023
+    locator: abstract
+    depth: abstract
+    verified: false
+    verification_note: 'Abstract read via OpenAlex: zero-shot ChatGPT exceeded crowd workers on relevance, stance, topic and frame tasks.'
+- id: design-works
+  kind: definition
+  passage: 'The thirty works are those discussed in the conversation that prompted this study: ten television episodes, ten films and ten works of prose fiction, from "Ozymandias" and Primer to The Man Without Qualities and Borges''s "The Garden of Forking Paths". They were chosen as candidates for plot density, so the sample is purposive and the results describe these works.'
+  rationale: Sample definition; the list is in simulation/works.json.
+- id: design-texts
+  kind: definition
+  passage: 'A separate script fetched the plot sections through the MediaWiki API on 2 December 2026 and froze them with their revision identifiers, under CC BY-SA 4.0. Four sources were used: the plot section of the work''s own English article (current revision), the same section in the revision current on 1 December 2016, the episode-table summary in the English season or list article for television, and the German article''s plot section.'
+  rationale: Data provenance as implemented in fetch_corpus.py and recorded in data/corpus/manifest.json.
+- id: texts-total
+  kind: computation
+  passage: 'The dataset holds 77 texts: 26 current English sections, 9 episode-table summaries, 24 sections from 2016 and 18 German sections.'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/texts_total
+    reported: '77'
+    units: texts
+    conditions: all sources
+- id: texts-en_cur
+  kind: computation
+  passage: 'The dataset holds 77 texts: 26 current English sections, 9 episode-table summaries, 24 sections from 2016 and 18 German sections.'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/texts_per_source/en_cur
+    reported: '26'
+    units: texts
+    conditions: source en_cur
+- id: texts-en_list
+  kind: computation
+  passage: 'The dataset holds 77 texts: 26 current English sections, 9 episode-table summaries, 24 sections from 2016 and 18 German sections.'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/texts_per_source/en_list
+    reported: '9'
+    units: texts
+    conditions: source en_list
+- id: texts-en_old
+  kind: computation
+  passage: 'The dataset holds 77 texts: 26 current English sections, 9 episode-table summaries, 24 sections from 2016 and 18 German sections.'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/texts_per_source/en_old
+    reported: '24'
+    units: texts
+    conditions: source en_old
+- id: texts-de_cur
+  kind: computation
+  passage: 'The dataset holds 77 texts: 26 current English sections, 9 episode-table summaries, 24 sections from 2016 and 18 German sections.'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/texts_per_source/de_cur
+    reported: '18'
+    units: texts
+    conditions: source de_cur
+- id: english-works
+  kind: computation
+  passage: The Dark episode "Between the Time" has no English plot text, so the English analysis covers 29 works.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /primary/n_works
+    reported: '29'
+    units: works
+    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+- id: table-only
+  kind: computation
+  passage: A further 3 episodes have no article of their own and are represented by their episode-table summaries.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/tv_episode_table_only
+    reported: '3'
+    units: episodes
+    conditions: television works with an episode-table summary but no own article
+- id: film-min
+  kind: computation
+  passage: The current English film summaries run from 540 to 806 words, and 7 of 10 lie within the guideline range.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/film_en_cur_words/min
+    reported: '540'
+    units: words
+    conditions: current English film plot sections
+- id: film-max
+  kind: computation
+  passage: The current English film summaries run from 540 to 806 words, and 7 of 10 lie within the guideline range.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/film_en_cur_words/max
+    reported: '806'
+    units: words
+    conditions: current English film plot sections
+- id: film-within
+  kind: computation
+  passage: The current English film summaries run from 540 to 806 words, and 7 of 10 lie within the guideline range.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/film_en_cur_words/n_within_400_700
+    reported: '7'
+    units: films
+    conditions: within 400 to 700 words
+- id: film-n
+  kind: computation
+  passage: The current English film summaries run from 540 to 806 words, and 7 of 10 lie within the guideline range.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/film_en_cur_words/n
+    reported: '10'
+    units: films
+    conditions: films with a current English section
+- id: runtime-nominal
+  kind: computation
+  passage: Runtimes come from Wikidata, from the episode's infobox, or, for 4 episodes, from the nominal episode length in the series infobox.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/runtime_nominal_series
+    reported: '4'
+    units: episodes
+    conditions: episodes with English text whose runtime is the series nominal length
+- id: design-coders
+  kind: definition
+  passage: The primary coder was `claude-opus-5-5` at low effort on all texts. Reliability was measured with an independent coding by `claude-sonnet-5-5` on the English current and episode-table texts and a second `claude-opus-5-5` pass on ten works drawn with a fixed seed.
+  rationale: Coder identities and passes as run by code_events.py; the retest sample uses random.Random(20261202).
+- id: parse-fail
+  kind: computation
+  passage: Of the primary responses, 2 were not valid JSON; each was kept and recoded once.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/parse_failures_recoded
+    reported: '2'
+    units: responses
+    conditions: primary coder, unparseable JSON recoded once
+- id: codings
+  kind: computation
+  passage: The analysis uses 122 codings, and every anchoring quote in the primary codings was found verbatim in its text.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /corpus/codings_total
+    reported: '122'
+    units: codings
+    conditions: all coders and passes
+- id: spot-works
+  kind: computation
+  passage: We read 2 primary codings event by event against their texts, "Ozymandias" and The Matrix.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /spotcheck/n_works
+    reported: '2'
+    units: works
+    conditions: author spot-check
+- id: spot-events_checked
+  kind: computation
+  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, giving a precision of 0.98 and a recall of 0.94 against our reading.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /spotcheck/events_checked
+    reported: '65'
+    units: events or share
+    conditions: author spot-check of two primary codings
+- id: spot-events_rejected
+  kind: computation
+  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, giving a precision of 0.98 and a recall of 0.94 against our reading.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /spotcheck/events_rejected
+    reported: '1'
+    units: events or share
+    conditions: author spot-check of two primary codings
+- id: spot-events_missed
+  kind: computation
+  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, giving a precision of 0.98 and a recall of 0.94 against our reading.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /spotcheck/events_missed
+    reported: '4'
+    units: events or share
+    conditions: author spot-check of two primary codings
+- id: spot-event_precision
+  kind: computation
+  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, giving a precision of 0.98 and a recall of 0.94 against our reading.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /spotcheck/event_precision
+    reported: '0.98'
+    decimals: 2
+    units: events or share
+    conditions: author spot-check of two primary codings
+- id: spot-event_recall
+  kind: computation
+  passage: Of 65 coded events, 1 failed the definition (a reproach that changed nothing) and 4 distinct occurrences had been merged into neighbouring events, giving a precision of 0.98 and a recall of 0.94 against our reading.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /spotcheck/event_recall
+    reported: '0.94'
+    decimals: 2
+    units: events or share
+    conditions: author spot-check of two primary codings
+- id: spot-setups
+  kind: computation
+  passage: Of 10 setups none was rejected, no payoff was disputed, and 1 visible setup was missed.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /spotcheck/setups_checked
+    reported: '10'
+    units: setups
+    conditions: author spot-check
+- id: spot-setups-missed
+  kind: computation
+  passage: Of 10 setups none was rejected, no payoff was disputed, and 1 visible setup was missed.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /spotcheck/setups_missed
+    reported: '1'
+    units: setups
+    conditions: author spot-check
+- id: rel-n
+  kind: computation
+  passage: On the 35 texts coded by both models, the intraclass correlation for event counts was 0.86 (two-way random effects, absolute agreement [@shrout1979]) and the Spearman correlation 0.94.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/n_texts
+    reported: '35'
+    units: texts
+    conditions: texts coded by both models
+- id: rel-icc
+  kind: computation
+  passage: On the 35 texts coded by both models, the intraclass correlation for event counts was 0.86 (two-way random effects, absolute agreement [@shrout1979]) and the Spearman correlation 0.94.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/events_icc
+    reported: '0.86'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: event counts, primary vs second model
+- id: rel-rho
+  kind: computation
+  passage: On the 35 texts coded by both models, the intraclass correlation for event counts was 0.86 (two-way random effects, absolute agreement [@shrout1979]) and the Spearman correlation 0.94.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/events_spearman
+    reported: '0.94'
+    decimals: 2
+    units: Spearman rho
+    conditions: event counts, primary vs second model
+- id: rel-ratio
+  kind: computation
+  passage: The second model found more events, with a median ratio of 1.12, and the median F1 of event-level matching by quote overlap was 0.83.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/events_ratio_median
+    reported: '1.12'
+    decimals: 2
+    units: ratio
+    conditions: second/primary event counts
+- id: rel-f1
+  kind: computation
+  passage: The second model found more events, with a median ratio of 1.12, and the median F1 of event-level matching by quote overlap was 0.83.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/event_f1_median
+    reported: '0.83'
+    decimals: 2
+    units: F1
+    conditions: quote-token Jaccard matching at 0.5
+- id: rel-dens
+  kind: computation
+  passage: Events per 100 words agreed more closely, with an intraclass correlation of 0.93.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/density_icc
+    reported: '0.93'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: events per 100 words
+- id: rel-setups
+  kind: computation
+  passage: Setup counts agreed at 0.79 and closure at 0.69, with a mean absolute difference in closure of 0.14 per text.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/setups_icc
+    reported: '0.79'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: setup counts
+- id: rel-closure
+  kind: computation
+  passage: Setup counts agreed at 0.79 and closure at 0.69, with a mean absolute difference in closure of 0.14 per text.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/closure_icc
+    reported: '0.69'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: closure
+- id: rel-closure-mad
+  kind: computation
+  passage: Setup counts agreed at 0.79 and closure at 0.69, with a mean absolute difference in closure of 0.14 per text.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/second_model/closure_mean_abs_diff
+    reported: '0.14'
+    decimals: 2
+    units: closure share
+    conditions: mean absolute difference per text
+- id: rel-retest-ev
+  kind: computation
+  passage: The retest of the primary model on ten works gave 0.87 for events and 0.82 for closure.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/retest/events_icc
+    reported: '0.87'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: ten-work retest, event counts
+- id: rel-retest-cl
+  kind: computation
+  passage: The retest of the primary model on ten works gave 0.87 for events and 0.82 for closure.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /reliability/retest/closure_icc
+    reported: '0.82'
+    decimals: 2
+    units: ICC(2,1)
+    conditions: ten-work retest, closure
+- id: len-n
+  kind: computation
+  passage: Across the 29 works with English text, the elasticity of event count with respect to summary length was 0.53 (95% bootstrap interval 0.35 to 0.68), and the rank correlation between words and events was 0.59.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/between_works/n
+    reported: '29'
+    units: works
+    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+- id: len-el
+  kind: computation
+  passage: Across the 29 works with English text, the elasticity of event count with respect to summary length was 0.53 (95% bootstrap interval 0.35 to 0.68), and the rank correlation between words and events was 0.59.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/between_works/elasticity
+    reported: '0.53'
+    decimals: 2
+    units: log-log slope
+    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+- id: len-lo
+  kind: computation
+  passage: Across the 29 works with English text, the elasticity of event count with respect to summary length was 0.53 (95% bootstrap interval 0.35 to 0.68), and the rank correlation between words and events was 0.59.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/between_works/elasticity_ci95/0
+    reported: '0.35'
+    decimals: 2
+    units: log-log slope
+    conditions: percentile bootstrap, 5000 resamples
+- id: len-hi
+  kind: computation
+  passage: Across the 29 works with English text, the elasticity of event count with respect to summary length was 0.53 (95% bootstrap interval 0.35 to 0.68), and the rank correlation between words and events was 0.59.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/between_works/elasticity_ci95/1
+    reported: '0.68'
+    decimals: 2
+    units: log-log slope
+    conditions: percentile bootstrap, 5000 resamples
+- id: len-rho
+  kind: computation
+  passage: Across the 29 works with English text, the elasticity of event count with respect to summary length was 0.53 (95% bootstrap interval 0.35 to 0.68), and the rank correlation between words and events was 0.59.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/between_works/spearman_events_words
+    reported: '0.59'
+    decimals: 2
+    units: Spearman rho
+    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+- id: len-w-texts
+  kind: computation
+  passage: Across 55 English texts of 25 works, with each work's mean removed, the elasticity was 0.54 (cluster bootstrap interval 0.43 to 0.77).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/within_works_english/n_texts
+    reported: '55'
+    units: texts
+    conditions: English texts of works with at least two
+- id: len-w-works
+  kind: computation
+  passage: Across 55 English texts of 25 works, with each work's mean removed, the elasticity was 0.54 (cluster bootstrap interval 0.43 to 0.77).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/within_works_english/n_works
+    reported: '25'
+    units: works
+    conditions: works with at least two English texts
+- id: len-w-el
+  kind: computation
+  passage: Across 55 English texts of 25 works, with each work's mean removed, the elasticity was 0.54 (cluster bootstrap interval 0.43 to 0.77).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/within_works_english/elasticity
+    reported: '0.54'
+    decimals: 2
+    units: log-log slope
+    conditions: within-work, demeaned by work
+- id: len-w-lo
+  kind: computation
+  passage: Across 55 English texts of 25 works, with each work's mean removed, the elasticity was 0.54 (cluster bootstrap interval 0.43 to 0.77).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/within_works_english/elasticity_ci95/0
+    reported: '0.43'
+    decimals: 2
+    units: log-log slope
+    conditions: cluster bootstrap by work
+- id: len-w-hi
+  kind: computation
+  passage: Across 55 English texts of 25 works, with each work's mean removed, the elasticity was 0.54 (cluster bootstrap interval 0.43 to 0.77).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/within_works_english/elasticity_ci95/1
+    reported: '0.77'
+    decimals: 2
+    units: log-log slope
+    conditions: cluster bootstrap by work
+- id: len-a-el
+  kind: computation
+  passage: Adding the German texts gave 0.67 (interval 0.45 to 1.04) on 74 texts of 26 works.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/within_works/elasticity
+    reported: '0.67'
+    decimals: 2
+    units: log-log slope
+    conditions: within-work, all sources
+- id: len-a-lo
+  kind: computation
+  passage: Adding the German texts gave 0.67 (interval 0.45 to 1.04) on 74 texts of 26 works.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/within_works/elasticity_ci95/0
+    reported: '0.45'
+    decimals: 2
+    units: log-log slope
+    conditions: cluster bootstrap by work
+- id: len-a-hi
+  kind: computation
+  passage: Adding the German texts gave 0.67 (interval 0.45 to 1.04) on 74 texts of 26 works.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/within_works/elasticity_ci95/1
+    reported: '1.04'
+    decimals: 2
+    units: log-log slope
+    conditions: cluster bootstrap by work
+- id: len-a-texts
+  kind: computation
+  passage: Adding the German texts gave 0.67 (interval 0.45 to 1.04) on 74 texts of 26 works.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/within_works/n_texts
+    reported: '74'
+    units: texts
+    conditions: all sources
+- id: len-a-works
+  kind: computation
+  passage: Adding the German texts gave 0.67 (interval 0.45 to 1.04) on 74 texts of 26 works.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /length/within_works/n_works
+    reported: '26'
+    units: works
+    conditions: all sources
+- id: len-interp
+  kind: interpretation
+  passage: 'If summary-based density were a property of the work, a longer summary of the same work would recover the same events and the elasticity would be near zero. If it were purely a property of the summary, the elasticity would be one. The estimates lie between: doubling the length of a summary of the same work raises its event count by roughly half as much in relative terms.'
+  rationale: Reads the elasticity against its two limiting cases, zero and one.
+- id: sd-n
+  kind: computation
+  passage: For the 19 screen works, events per 10 minutes of runtime had a median of 3.77 and ranged from 2.00 to 7.83.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/n
+    reported: '19'
+    units: works
+    conditions: screen works with English text and runtime
+- id: sd-med
+  kind: computation
+  passage: For the 19 screen works, events per 10 minutes of runtime had a median of 3.77 and ranged from 2.00 to 7.83.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/events_per_10min_median
+    reported: '3.77'
+    decimals: 2
+    units: events per 10 minutes
+    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+- id: sd-min
+  kind: computation
+  passage: For the 19 screen works, events per 10 minutes of runtime had a median of 3.77 and ranged from 2.00 to 7.83.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/events_per_10min_min
+    reported: '2.00'
+    decimals: 2
+    units: events per 10 minutes
+    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+- id: sd-max
+  kind: computation
+  passage: For the 19 screen works, events per 10 minutes of runtime had a median of 3.77 and ranged from 2.00 to 7.83.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/events_per_10min_max
+    reported: '7.83'
+    decimals: 2
+    units: events per 10 minutes
+    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+- id: sd-tv
+  kind: computation
+  passage: Television episodes had a median of 5.45 and films 2.66.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/tv_events_per_10min_median
+    reported: '5.45'
+    decimals: 2
+    units: events per 10 minutes
+    conditions: television episodes
+- id: sd-film
+  kind: computation
+  passage: Television episodes had a median of 5.45 and films 2.66.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/film_events_per_10min_median
+    reported: '2.66'
+    decimals: 2
+    units: events per 10 minutes
+    conditions: films
+- id: sd-tv-w
+  kind: computation
+  passage: The summaries gave television a median of 9.36 words per minute of runtime and films 5.80.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/tv_words_per_min_median
+    reported: '9.36'
+    decimals: 2
+    units: words per minute
+    conditions: television episodes
+- id: sd-film-w
+  kind: computation
+  passage: The summaries gave television a median of 9.36 words per minute of runtime and films 5.80.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/film_words_per_min_median
+    reported: '5.80'
+    decimals: 2
+    units: words per minute
+    conditions: films
+- id: sd-share
+  kind: computation
+  passage: Using the identity $\log(n/T) = \log(n/W) + \log(W/T)$, the covariance of log density with log words per minute accounts for 77% of its variance, and events per word for the remaining 23%.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/variance_share_words_per_minute
+    reported: 77%
+    scale: 100
+    decimals: 0
+    units: percent of variance
+    conditions: covariance decomposition of log density
+- id: sd-share2
+  kind: computation
+  passage: Using the identity $\log(n/T) = \log(n/W) + \log(W/T)$, the covariance of log density with log words per minute accounts for 77% of its variance, and events per word for the remaining 23%.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/variance_share_events_per_word
+    reported: 23%
+    scale: 100
+    decimals: 0
+    units: percent of variance
+    conditions: covariance decomposition of log density
+- id: sd-rho-w
+  kind: computation
+  passage: The rank correlation of density with words per minute was 0.80, and with the reciprocal of runtime 0.84.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/spearman_density_words_per_min
+    reported: '0.80'
+    decimals: 2
+    units: Spearman rho
+    conditions: screen works
+- id: sd-rho-t
+  kind: computation
+  passage: The rank correlation of density with words per minute was 0.80, and with the reciprocal of runtime 0.84.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/spearman_density_inverse_runtime
+    reported: '0.84'
+    decimals: 2
+    units: Spearman rho
+    conditions: screen works
+- id: sd-aot-rt
+  kind: computation
+  passage: Short episodes rank as dense largely because the summary of an episode of 23 minutes and the summary of a film of 148 minutes are allowed comparable numbers of words.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/ranking/0/runtime_min
+    reported: '23'
+    units: minutes
+    conditions: Attack on Titan episode, nominal season-4 length
+- id: sd-inc-rt
+  kind: computation
+  passage: Short episodes rank as dense largely because the summary of an episode of 23 minutes and the summary of a film of 148 minutes are allowed comparable numbers of words.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/ranking/17/runtime_min
+    reported: '148'
+    units: minutes
+    conditions: Inception, Wikidata duration
+- id: st-old-n
+  kind: computation
+  passage: Between the current English sections and their 2016 versions (24 works), events per 100 words had a rank correlation of 0.71 and raw event counts 0.53.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/en_cur_vs_en_old/n
+    reported: '24'
+    units: works
+    conditions: works with both texts
+- id: st-old-d
+  kind: computation
+  passage: Between the current English sections and their 2016 versions (24 works), events per 100 words had a rank correlation of 0.71 and raw event counts 0.53.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/en_cur_vs_en_old/events_per_100_words_spearman
+    reported: '0.71'
+    decimals: 2
+    units: Spearman rho
+    conditions: events per 100 words
+- id: st-old-e
+  kind: computation
+  passage: Between the current English sections and their 2016 versions (24 works), events per 100 words had a rank correlation of 0.71 and raw event counts 0.53.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/en_cur_vs_en_old/events_spearman
+    reported: '0.53'
+    decimals: 2
+    units: Spearman rho
+    conditions: event counts
+- id: st-de-n
+  kind: computation
+  passage: Between English and German sections (18 works) the correlations were 0.32 for events per 100 words and 0.29 for event counts, and closure did not carry over (0.12).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/en_cur_vs_de_cur/n
+    reported: '18'
+    units: works
+    conditions: works with both texts
+- id: st-de-d
+  kind: computation
+  passage: Between English and German sections (18 works) the correlations were 0.32 for events per 100 words and 0.29 for event counts, and closure did not carry over (0.12).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/en_cur_vs_de_cur/events_per_100_words_spearman
+    reported: '0.32'
+    decimals: 2
+    units: Spearman rho
+    conditions: events per 100 words
+- id: st-de-e
+  kind: computation
+  passage: Between English and German sections (18 works) the correlations were 0.32 for events per 100 words and 0.29 for event counts, and closure did not carry over (0.12).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/en_cur_vs_de_cur/events_spearman
+    reported: '0.29'
+    decimals: 2
+    units: Spearman rho
+    conditions: event counts
+- id: st-de-c
+  kind: computation
+  passage: Between English and German sections (18 works) the correlations were 0.32 for events per 100 words and 0.29 for event counts, and closure did not carry over (0.12).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/en_cur_vs_de_cur/closure_spearman
+    reported: '0.12'
+    decimals: 2
+    units: Spearman rho
+    conditions: closure
+- id: st-old-pm
+  kind: computation
+  passage: Rank correlations of events per minute were higher, 0.97 for the 2016 comparison on 15 screen works and 0.71 for the German comparison on 10 films, but these mostly reproduce the runtime ordering.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/en_cur_vs_en_old/events_per_min_spearman
+    reported: '0.97'
+    decimals: 2
+    units: Spearman rho
+    conditions: screen works
+- id: st-old-pm-n
+  kind: computation
+  passage: Rank correlations of events per minute were higher, 0.97 for the 2016 comparison on 15 screen works and 0.71 for the German comparison on 10 films, but these mostly reproduce the runtime ordering.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/en_cur_vs_en_old/screen_n
+    reported: '15'
+    units: works
+    conditions: screen works with both texts
+- id: st-de-pm
+  kind: computation
+  passage: Rank correlations of events per minute were higher, 0.97 for the 2016 comparison on 15 screen works and 0.71 for the German comparison on 10 films, but these mostly reproduce the runtime ordering.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/en_cur_vs_de_cur/events_per_min_spearman
+    reported: '0.71'
+    decimals: 2
+    units: Spearman rho
+    conditions: films
+- id: st-de-pm-n
+  kind: computation
+  passage: Rank correlations of events per minute were higher, 0.97 for the 2016 comparison on 15 screen works and 0.71 for the German comparison on 10 films, but these mostly reproduce the runtime ordering.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/en_cur_vs_de_cur/screen_n
+    reported: '10'
+    units: films
+    conditions: films with both texts
+- id: st-top-film
+  kind: interpretation
+  passage: The film ranked densest per minute was Coherence by the English section and Predestination by the German one.
+  rationale: Read from /stability/en_cur_vs_de_cur/top_work in the recorded results.
+- id: st-variants
+  kind: computation
+  passage: Across 5 combinations of coder and English source, the densest episode per minute was "Memories of the Future" from Attack on Titan, "eps1.7_wh1ter0se.m4v" from Mr. Robot, or "Ozymandias", 3 different answers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/tv_variants
+    reported: '5'
+    units: variants
+    conditions: coder by English source
+- id: st-winners
+  kind: computation
+  passage: Across 5 combinations of coder and English source, the densest episode per minute was "Memories of the Future" from Attack on Titan, "eps1.7_wh1ter0se.m4v" from Mr. Robot, or "Ozymandias", 3 different answers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /stability/tv_distinct_winners
+    reported: '3'
+    units: episodes
+    conditions: distinct densest episodes
+- id: st-aot-rt
+  kind: computation
+  passage: '"Memories of the Future" wins whenever it is in the comparison, which happens only in the episode-table texts, and its lead follows from a runtime of 23 minutes summarized at 13.7 words per minute.'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/ranking/0/runtime_min
+    reported: '23'
+    units: minutes
+    conditions: nominal season-4 episode length
+- id: st-aot-wpm
+  kind: computation
+  passage: '"Memories of the Future" wins whenever it is in the comparison, which happens only in the episode-table texts, and its lead follows from a runtime of 23 minutes summarized at 13.7 words per minute.'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /screen_density/ranking/0/words_per_min
+    reported: '13.7'
+    decimals: 1
+    units: words per minute
+    conditions: episode-table summary
+- id: to-n
+  kind: computation
+  passage: Across the 29 works, the rank correlation between events per 100 words and closure was $-0.24$ (95% interval $-0.60$ to 0.16, permutation p = 0.20), and with the second model's codings $-0.17$ (p = 0.37).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_100_words/n
+    reported: '29'
+    units: works
+    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+- id: to-rho
+  kind: computation
+  passage: Across the 29 works, the rank correlation between events per 100 words and closure was $-0.24$ (95% interval $-0.60$ to 0.16, permutation p = 0.20), and with the second model's codings $-0.17$ (p = 0.37).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_100_words/spearman
+    reported: '-0.24'
+    decimals: 2
+    units: Spearman rho
+    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+- id: to-lo
+  kind: computation
+  passage: Across the 29 works, the rank correlation between events per 100 words and closure was $-0.24$ (95% interval $-0.60$ to 0.16, permutation p = 0.20), and with the second model's codings $-0.17$ (p = 0.37).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_100_words/ci95/0
+    reported: '-0.60'
+    decimals: 2
+    units: Spearman rho
+    conditions: percentile bootstrap
+- id: to-hi
+  kind: computation
+  passage: Across the 29 works, the rank correlation between events per 100 words and closure was $-0.24$ (95% interval $-0.60$ to 0.16, permutation p = 0.20), and with the second model's codings $-0.17$ (p = 0.37).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_100_words/ci95/1
+    reported: '0.16'
+    decimals: 2
+    units: Spearman rho
+    conditions: percentile bootstrap
+- id: to-p
+  kind: computation
+  passage: Across the 29 works, the rank correlation between events per 100 words and closure was $-0.24$ (95% interval $-0.60$ to 0.16, permutation p = 0.20), and with the second model's codings $-0.17$ (p = 0.37).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_100_words/perm_p
+    reported: '0.20'
+    decimals: 2
+    units: p
+    conditions: two-sided permutation, 10000 draws
+- id: to-rho2
+  kind: computation
+  passage: Across the 29 works, the rank correlation between events per 100 words and closure was $-0.24$ (95% interval $-0.60$ to 0.16, permutation p = 0.20), and with the second model's codings $-0.17$ (p = 0.37).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/second_events_per_100_words/spearman
+    reported: '-0.17'
+    decimals: 2
+    units: Spearman rho
+    conditions: second model codings
+- id: to-p2
+  kind: computation
+  passage: Across the 29 works, the rank correlation between events per 100 words and closure was $-0.24$ (95% interval $-0.60$ to 0.16, permutation p = 0.20), and with the second model's codings $-0.17$ (p = 0.37).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/second_events_per_100_words/perm_p
+    reported: '0.37'
+    decimals: 2
+    units: p
+    conditions: two-sided permutation
+- id: to-pm-n
+  kind: computation
+  passage: Using events per minute on the 19 screen works, the correlation was $-0.50$ (interval $-0.83$ to $-0.06$, p = 0.03).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_min/n
+    reported: '19'
+    units: works
+    conditions: screen works
+- id: to-pm
+  kind: computation
+  passage: Using events per minute on the 19 screen works, the correlation was $-0.50$ (interval $-0.83$ to $-0.06$, p = 0.03).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_min/spearman
+    reported: '-0.50'
+    decimals: 2
+    units: Spearman rho
+    conditions: screen works
+- id: to-pm-lo
+  kind: computation
+  passage: Using events per minute on the 19 screen works, the correlation was $-0.50$ (interval $-0.83$ to $-0.06$, p = 0.03).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_min/ci95/0
+    reported: '-0.83'
+    decimals: 2
+    units: Spearman rho
+    conditions: percentile bootstrap
+- id: to-pm-hi
+  kind: computation
+  passage: Using events per minute on the 19 screen works, the correlation was $-0.50$ (interval $-0.83$ to $-0.06$, p = 0.03).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_min/ci95/1
+    reported: '-0.06'
+    decimals: 2
+    units: Spearman rho
+    conditions: percentile bootstrap
+- id: to-pm-p
+  kind: computation
+  passage: Using events per minute on the 19 screen works, the correlation was $-0.50$ (interval $-0.83$ to $-0.06$, p = 0.03).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_min/perm_p
+    reported: '0.03'
+    decimals: 2
+    units: p
+    conditions: two-sided permutation
+- id: to-tv
+  kind: computation
+  passage: 'This association disappears within media: $0.09$ among television episodes and $-0.21$ among films, and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified permutation p = 0.99).'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_min_tv/spearman
+    reported: '0.09'
+    decimals: 2
+    units: Spearman rho
+    conditions: television episodes, events per minute
+- id: to-film
+  kind: computation
+  passage: 'This association disappears within media: $0.09$ among television episodes and $-0.21$ among films, and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified permutation p = 0.99).'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/primary_events_per_min_film/spearman
+    reported: '-0.21'
+    decimals: 2
+    units: Spearman rho
+    conditions: films, events per minute
+- id: to-strat
+  kind: computation
+  passage: 'This association disappears within media: $0.09$ among television episodes and $-0.21$ among films, and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified permutation p = 0.99).'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/stratified_events_per_100_words/weighted_within_medium_spearman
+    reported: '0.00'
+    decimals: 2
+    units: Spearman rho
+    conditions: n-weighted within-medium
+- id: to-strat-p
+  kind: computation
+  passage: 'This association disappears within media: $0.09$ among television episodes and $-0.21$ among films, and the sample-weighted within-medium correlation for events per 100 words was 0.00 (stratified permutation p = 0.99).'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /tradeoff/stratified_events_per_100_words/perm_p
+    reported: '0.99'
+    decimals: 2
+    units: p
+    conditions: stratified permutation, 5000 draws
+- id: cl-tv
+  kind: computation
+  passage: Mean closure was 0.55 for television episodes, 0.87 for films and 0.80 for prose; the difference between films and episodes was 0.32 (permutation p = 0.003).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /closure_by_medium/tv_mean
+    reported: '0.55'
+    decimals: 2
+    units: closure share
+    conditions: television episodes
+- id: cl-film
+  kind: computation
+  passage: Mean closure was 0.55 for television episodes, 0.87 for films and 0.80 for prose; the difference between films and episodes was 0.32 (permutation p = 0.003).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /closure_by_medium/film_mean
+    reported: '0.87'
+    decimals: 2
+    units: closure share
+    conditions: films
+- id: cl-prose
+  kind: computation
+  passage: Mean closure was 0.55 for television episodes, 0.87 for films and 0.80 for prose; the difference between films and episodes was 0.32 (permutation p = 0.003).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /closure_by_medium/prose_mean
+    reported: '0.80'
+    decimals: 2
+    units: closure share
+    conditions: prose
+- id: cl-diff
+  kind: computation
+  passage: Mean closure was 0.55 for television episodes, 0.87 for films and 0.80 for prose; the difference between films and episodes was 0.32 (permutation p = 0.003).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /closure_by_medium/film_minus_tv
+    reported: '0.32'
+    decimals: 2
+    units: closure share
+    conditions: films minus episodes
+- id: cl-p
+  kind: computation
+  passage: Mean closure was 0.55 for television episodes, 0.87 for films and 0.80 for prose; the difference between films and episodes was 0.32 (permutation p = 0.003).
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /closure_by_medium/perm_p
+    reported: '0.003'
+    decimals: 3
+    units: p
+    conditions: two-sided permutation, 10000 draws
+- id: cl-prior
+  kind: computation
+  passage: Episodes also answered questions opened earlier in their series, a mean of 2.44 per episode against none for films.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /closure_by_medium/resolves_prior_tv_mean
+    reported: '2.44'
+    decimals: 2
+    units: questions per episode
+    conditions: events answering questions opened before the text
+- id: cl-musil
+  kind: computation
+  passage: Musil's unfinished novel had a closure of 0.50 and ranked 6 of 29 from the lowest; an unfinished work need not sit at the bottom of the closure ranking when its summary describes the completed parts.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /closure_by_medium/musil_closure
+    reported: '0.50'
+    decimals: 2
+    units: closure share
+    conditions: The Man Without Qualities, current English section
+- id: cl-musil-rank
+  kind: computation
+  passage: Musil's unfinished novel had a closure of 0.50 and ranked 6 of 29 from the lowest; an unfinished work need not sit at the bottom of the closure ranking when its summary describes the completed parts.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /closure_by_medium/musil_rank_from_lowest
+    reported: '6'
+    units: rank
+    conditions: from lowest closure
+- id: cl-musil-n
+  kind: computation
+  passage: Musil's unfinished novel had a closure of 0.50 and ranked 6 of 29 from the lowest; an unfinished work need not sit at the bottom of the closure ranking when its summary describes the completed parts.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /primary/n_works
+    reported: '29'
+    units: works
+    conditions: primary coder claude-opus-5-5, best English text per work (article plot section, else episode table)
+- id: cl-interp
+  kind: interpretation
+  passage: Serial episodes open questions for later episodes and close questions from earlier ones, which lowers closure measured within the episode without saying anything about craft.
+  rationale: Explains the medium difference by unit boundaries; supported by the resolves-prior counts.
+- id: neo-proposal
+  kind: interpretation
+  passage: In the terms above the proposal does two things.
+  rationale: Structural reading of the proposal.
+- id: neo-question
+  kind: interpretation
+  passage: It adds one question, who Neo is outside the simulation, opened when Neo first appears and answered at the final reveal.
+  rationale: The added question is defined by the rewrite, not measured.
+- id: fig-caption
+  kind: definition
+  passage: (a) Coded events against summary length for every primary coding, on logarithmic axes; lines join the texts of one work, and the dashed line marks constant events per word.
+  rationale: Figure caption describing panel (a).
+- id: neo-events
+  kind: computation
+  passage: The current English summary codes 34 events and 6 setups with a closure of 0.83.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_primary/events
+    reported: '34'
+    units: events
+    conditions: The Matrix, primary coder
+- id: neo-setups
+  kind: computation
+  passage: The current English summary codes 34 events and 6 setups with a closure of 0.83.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_primary/setups
+    reported: '6'
+    units: setups
+    conditions: The Matrix, primary coder
+- id: neo-closure
+  kind: computation
+  passage: The current English summary codes 34 events and 6 setups with a closure of 0.83.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_primary/closure
+    reported: '0.83'
+    decimals: 2
+    units: closure share
+    conditions: The Matrix, primary coder
+- id: neo-closure2
+  kind: computation
+  passage: Adding a paid-off identity question raises closure to 0.86, and its span from first appearance to last event is 1.00 of the event sequence, against 0.52 for the longest existing setup-payoff pair.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_primary/closure_after_adding_reveal
+    reported: '0.86'
+    decimals: 2
+    units: closure share
+    conditions: one added setup paid off
+- id: neo-span
+  kind: computation
+  passage: Adding a paid-off identity question raises closure to 0.86, and its span from first appearance to last event is 1.00 of the event sequence, against 0.52 for the longest existing setup-payoff pair.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_primary/reveal_span
+    reported: '1.00'
+    decimals: 2
+    units: share of event sequence
+    conditions: first Neo event to last event
+- id: neo-maxspan
+  kind: computation
+  passage: Adding a paid-off identity question raises closure to 0.86, and its span from first appearance to last event is 1.00 of the event sequence, against 0.52 for the longest existing setup-payoff pair.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_primary/max_existing_span
+    reported: '0.52'
+    decimals: 2
+    units: share of event sequence
+    conditions: longest coded setup-payoff pair
+- id: neo-quotient
+  kind: interpretation
+  passage: It also identifies two vertices of the character graph. The quotient that merges Neo and Trinity is consistent only if no event needs them as two separate bodies.
+  rationale: The merge is a quotient of the character set; consistency requires no event needing two bodies.
+- id: neo-tri
+  kind: computation
+  passage: 'In the primary coding Trinity appears in 9 events and shares 8 of them with Neo: she tells him that Morpheus can answer his questions, removes his tracking device, takes him to Morpheus, is ambushed with him, is spared with him when Cypher is killed, re-enters the simulation with him, frees Morpheus with him, and confesses her love over his body.'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_primary/trinity_events
+    reported: '9'
+    units: events
+    conditions: The Matrix, primary coder
+- id: neo-joint
+  kind: computation
+  passage: 'In the primary coding Trinity appears in 9 events and shares 8 of them with Neo: she tells him that Morpheus can answer his questions, removes his tracking device, takes him to Morpheus, is ambushed with him, is spared with him when Cypher is killed, re-enters the simulation with him, frees Morpheus with him, and confesses her love over his body.'
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_primary/joint_events
+    reported: '8'
+    units: events
+    conditions: events with both Neo and Trinity as agents
+- id: neo-n
+  kind: computation
+  passage: Across the 4 codings of The Matrix the share of Trinity's events that include Neo ranged from 0.58 to 1.00.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_range/n_codings
+    reported: '4'
+    units: codings
+    conditions: all codings of The Matrix
+- id: neo-min
+  kind: computation
+  passage: Across the 4 codings of The Matrix the share of Trinity's events that include Neo ranged from 0.58 to 1.00.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_range/joint_share_min
+    reported: '0.58'
+    decimals: 2
+    units: share
+    conditions: joint share of Trinity events
+- id: neo-max
+  kind: computation
+  passage: Across the 4 codings of The Matrix the share of Trinity's events that include Neo ranged from 0.58 to 1.00.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_range/joint_share_max
+    reported: '1.00'
+    decimals: 2
+    units: share
+    conditions: joint share of Trinity events
+- id: neo-set-tri
+  kind: computation
+  passage: Every one of those events must be rewritten, because a single person cannot be inside and outside the simulation at once, and 2 of the 6 setups involve Trinity, including the prophecy that she would fall in love with the One, which pays off in Neo's revival.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_primary/setups_involving_trinity
+    reported: '2'
+    units: setups
+    conditions: setups with Trinity at either end or in the question
+- id: neo-set-all
+  kind: computation
+  passage: Every one of those events must be rewritten, because a single person cannot be inside and outside the simulation at once, and 2 of the 6 setups involve Trinity, including the prophecy that she would fall in love with the One, which pays off in Neo's revival.
+  evidence:
+    file: simulation/output/results.json
+    run_id: analysis
+    pointer: /matrix_rewrite_primary/setups
+    reported: '6'
+    units: setups
+    conditions: The Matrix, primary coder
+- id: neo-cost
+  kind: interpretation
+  passage: The rewrite removes a second agent whose choices the plot depends on and the romance that resolves the climax, and replaces them with one concealed identity. It changes the film's structure more than it changes its density.
+  rationale: Weighs the added arc against the removed agent and romance.
+- id: limits
+  kind: interpretation
+  passage: Three limits matter. The works are a purposive sample, and the within-medium tests have about ten works each, so they can exclude only strong associations. The coders are two models from one family, so agreement between them may overstate agreement with human annotators, and the spot-check covers only two works.
+  rationale: States the sample, coder-family and spot-check limits.
+- id: availability
+  kind: definition
+  passage: The plot texts are excerpts of English and German Wikipedia articles under CC BY-SA 4.0, with page titles and revision identifiers recorded per text in `simulation/data/corpus/`; runtimes come from Wikidata (CC0) and from Wikipedia infoboxes. Model responses were collected with Claude Code 2.1.334 using `claude-opus-5-5` and `claude-sonnet-5-5` on 2 December 2026 and are stored with prompt and text hashes in `simulation/data/coding/`.
+  rationale: Licences, tool versions and dates of data collection.
+- id: date
+  kind: definition
+  passage: 'date: "December 2026"'
+  rationale: Publication month in the front matter.
+runs:
+- id: analysis
+  required: true
+  record: verification/analysis.json

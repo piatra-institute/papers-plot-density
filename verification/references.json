@@ -1,0 +1,1188 @@
+{
+  "schema": 1,
+  "references_sha256": "0fee1d8d171c303084c97e208d62f2e8e3d83a82bd8a26e2923b17cea5bd0159",
+  "bibliography_inputs": {
+    "references.yaml": "0fee1d8d171c303084c97e208d62f2e8e3d83a82bd8a26e2923b17cea5bd0159"
+  },
+  "entries": [
+    {
+      "id": "reagan2016",
+      "doi": "10.1140/epjds/s13688-016-0093-1",
+      "outcome": "advisory",
+      "compared_fields": {
+        "title": {
+          "reference": "The emotional arcs of stories are dominated by six basic shapes",
+          "registry": [
+            "The emotional arcs of stories are dominated by six basic shapes"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "reagan",
+          "registry": "reagan",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2016
+          ],
+          "registry": [
+            2016,
+            2016,
+            2016,
+            2016
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "EPJ Data Science",
+          "registry": [
+            "EPJ Data Science"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "5",
+          "registry": "5",
+          "match": true
+        },
+        "issue": {
+          "reference": "1",
+          "registry": "1",
+          "match": true
+        },
+        "page": {
+          "reference": "31",
+          "registry": null,
+          "match": false
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:15.901322+00:00",
+      "record_sha256": "25775bbdb48f49d99645815e0e07002ef321dc819a2f371e09d5bf04b56f723c",
+      "suggestions": [],
+      "message": "different fields: page"
+    },
+    {
+      "id": "bamman2013",
+      "doi": null,
+      "outcome": "unverified",
+      "compared_fields": {},
+      "registry": null,
+      "fetched_at": "2026-12-02T18:20:16.678227+00:00",
+      "record_sha256": null,
+      "suggestions": [
+        {
+          "DOI": "10.4324/9781315869971",
+          "title": [
+            "Bisexual Characters in Film"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1163/9781684170630",
+          "title": [
+            "Making Personas"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.2307/j.ctt1dnn98p",
+          "title": [
+            "Making Personas"
+          ],
+          "registry": "Crossref"
+        }
+      ],
+      "message": "no DOI; identity reviewed by the referee",
+      "unverified_reason": "no_doi"
+    },
+    {
+      "id": "sims2019",
+      "doi": "10.18653/v1/P19-1353",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Literary event detection",
+          "registry": [
+            "Literary Event Detection"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "sims",
+          "registry": "sims",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2019
+          ],
+          "registry": [
+            2019,
+            2019,
+            2019
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics",
+          "registry": [
+            "Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "issue": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "page": {
+          "reference": "3623-3634",
+          "registry": "3623-3634",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:17.244339+00:00",
+      "record_sha256": "cacae23a92e16e147722d5cc28df24d8d85c5bc85c992e0a260b4780bddc27f3",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "piper2021",
+      "doi": "10.18653/v1/2021.emnlp-main.26",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Narrative theory for computational narrative understanding",
+          "registry": [
+            "Narrative Theory for Computational Narrative Understanding"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "piper",
+          "registry": "piper",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2021
+          ],
+          "registry": [
+            2021,
+            2021,
+            2021
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing",
+          "registry": [
+            "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "issue": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "page": {
+          "reference": "298-311",
+          "registry": "298-311",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:17.826173+00:00",
+      "record_sha256": "ad65dbe0b043c69e6ba01a6174fb70993ed7f0d2bff5e25565fef9ba3ba875ca",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "chambers2008",
+      "doi": null,
+      "outcome": "unverified",
+      "compared_fields": {},
+      "registry": null,
+      "fetched_at": "2026-12-02T18:20:19.152974+00:00",
+      "record_sha256": null,
+      "suggestions": [
+        {
+          "DOI": "10.1007/978-0-387-68612-7_7",
+          "title": [
+            "Markov Chains"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1007/978-0-387-68612-7_9",
+          "title": [
+            "Controlled Markov Chains"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.2307/1772579",
+          "title": [
+            "Story, Performance and Event. Contextual Studies of Oral Narrative"
+          ],
+          "registry": "Crossref"
+        }
+      ],
+      "message": "no DOI; identity reviewed by the referee",
+      "unverified_reason": "no_doi"
+    },
+    {
+      "id": "papalampidi2019",
+      "doi": "10.18653/v1/D19-1180",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Movie plot analysis via turning point identification",
+          "registry": [
+            "Movie Plot Analysis via Turning Point Identification"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "papalampidi",
+          "registry": "papalampidi",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2019
+          ],
+          "registry": [
+            2019,
+            2019,
+            2019
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)",
+          "registry": [
+            "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "issue": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "page": {
+          "reference": "1707-1717",
+          "registry": "1707-1717",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:19.692545+00:00",
+      "record_sha256": "73c4b32d17f0486d4b5ae6c1852e4a42552e01466fb098fc690ff09072febc79",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "boyd2020",
+      "doi": "10.1126/sciadv.aba2196",
+      "outcome": "advisory",
+      "compared_fields": {
+        "title": {
+          "reference": "The narrative arc: Revealing core narrative structures through text analysis",
+          "registry": [
+            "The narrative arc: Revealing core narrative structures through text analysis"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "boyd",
+          "registry": "boyd",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2020
+          ],
+          "registry": [
+            2020,
+            2020,
+            2020
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Science Advances",
+          "registry": [
+            "Science Advances"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "6",
+          "registry": "6",
+          "match": true
+        },
+        "issue": {
+          "reference": "32",
+          "registry": "32",
+          "match": true
+        },
+        "page": {
+          "reference": "eaba2196",
+          "registry": null,
+          "match": false
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:20.248225+00:00",
+      "record_sha256": "445da93e2076b647c25b2eac65aa93a9774d11eeedddee08eb6f7b73c6734058",
+      "suggestions": [],
+      "message": "different fields: page"
+    },
+    {
+      "id": "toubia2021",
+      "doi": "10.1073/pnas.2011695118",
+      "outcome": "advisory",
+      "compared_fields": {
+        "title": {
+          "reference": "How quantifying the shape of stories predicts their success",
+          "registry": [
+            "How quantifying the shape of stories predicts their success"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "toubia",
+          "registry": "toubia",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2021
+          ],
+          "registry": [
+            2021,
+            2021,
+            2021,
+            2021
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Proceedings of the National Academy of Sciences",
+          "registry": [
+            "Proceedings of the National Academy of Sciences"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "118",
+          "registry": "118",
+          "match": true
+        },
+        "issue": {
+          "reference": "26",
+          "registry": "26",
+          "match": true
+        },
+        "page": {
+          "reference": "e2011695118",
+          "registry": null,
+          "match": false
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:20.841457+00:00",
+      "record_sha256": "f5dcb0674c5d5175987be2dd519ab1e1696d5407fe7d9611f6def9f62b94516b",
+      "suggestions": [],
+      "message": "different fields: page"
+    },
+    {
+      "id": "wang2023",
+      "doi": "10.18653/v1/2023.findings-emnlp.723",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Improving pacing in long-form story planning",
+          "registry": [
+            "Improving Pacing in Long-Form Story Planning"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "wang",
+          "registry": "wang",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2023
+          ],
+          "registry": [
+            2023,
+            2023,
+            2023
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Findings of the Association for Computational Linguistics: EMNLP 2023",
+          "registry": [
+            "Findings of the Association for Computational Linguistics: EMNLP 2023"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "issue": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "page": {
+          "reference": "10788-10845",
+          "registry": "10788-10845",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:21.440803+00:00",
+      "record_sha256": "b579711fe4eb2a9949e418a996db6d2de686a90a2f795ef8242eee154366aecb",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "ahuja2025",
+      "doi": "10.48550/arXiv.2504.11900",
+      "outcome": "advisory",
+      "compared_fields": {
+        "title": {
+          "reference": "Finding flawed fictions: Evaluating complex reasoning in language models via plot hole detection",
+          "registry": [
+            "Finding Flawed Fictions: Evaluating Complex Reasoning in Language Models via Plot Hole Detection"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "ahuja",
+          "registry": "ahuja",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2025
+          ],
+          "registry": [
+            2025
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "arXiv",
+          "registry": null,
+          "match": false
+        },
+        "volume": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "issue": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "page": {
+          "reference": null,
+          "registry": "",
+          "match": true
+        }
+      },
+      "registry": "DataCite",
+      "fetched_at": "2026-12-02T18:20:21.869254+00:00",
+      "record_sha256": "d4930e4156f106c79bbf9d14fe0c403e816c783f1d2885898ea4f362dec79b44",
+      "suggestions": [],
+      "message": "different fields: container-title"
+    },
+    {
+      "id": "moretti2011",
+      "doi": "10.64590/vko",
+      "outcome": "advisory",
+      "compared_fields": {
+        "title": {
+          "reference": "Network theory, plot analysis",
+          "registry": [
+            "Network Theory, Plot Analysis"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "moretti",
+          "registry": "moretti",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2011
+          ],
+          "registry": [
+            2011,
+            2011,
+            2011,
+            2011
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "New Left Review",
+          "registry": [
+            "New Left Review"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "68",
+          "registry": "2",
+          "match": false
+        },
+        "issue": {
+          "reference": null,
+          "registry": "68",
+          "match": false
+        },
+        "page": {
+          "reference": "80-102",
+          "registry": "80-102",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:22.796856+00:00",
+      "record_sha256": "145ddb91070c612decc4d23e748ee485c08af4baf6e8f0b5895dd3611e1bc38a",
+      "suggestions": [],
+      "message": "different fields: volume, issue"
+    },
+    {
+      "id": "labatut2019",
+      "doi": "10.1145/3344548",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Extraction and analysis of fictional character networks",
+          "registry": [
+            "Extraction and Analysis of Fictional Character Networks"
+          ],
+          "registry_subtitle": [
+            "A Survey"
+          ],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "labatut",
+          "registry": "labatut",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2019
+          ],
+          "registry": [
+            2019,
+            2019,
+            2020,
+            2019
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "ACM Computing Surveys",
+          "registry": [
+            "ACM Computing Surveys"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "52",
+          "registry": "52",
+          "match": true
+        },
+        "issue": {
+          "reference": "5",
+          "registry": "5",
+          "match": true
+        },
+        "page": {
+          "reference": "1-40",
+          "registry": "1-40",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:23.524528+00:00",
+      "record_sha256": "8cf1ca64a8fcfebbb350f1ff36a629cf52d908efa95bfd3474489e9f88217bc8",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "trabasso1985",
+      "doi": "10.1016/0749-596X(85)90049-X",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Causal thinking and the representation of narrative events",
+          "registry": [
+            "Causal thinking and the representation of narrative events"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "trabasso",
+          "registry": "trabasso",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1985
+          ],
+          "registry": [
+            1985,
+            1985,
+            1985
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Journal of Memory and Language",
+          "registry": [
+            "Journal of Memory and Language"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "24",
+          "registry": "24",
+          "match": true
+        },
+        "issue": {
+          "reference": "5",
+          "registry": "5",
+          "match": true
+        },
+        "page": {
+          "reference": "612-630",
+          "registry": "612-630",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:24.073631+00:00",
+      "record_sha256": "fe7b30b18c89ab5255e2f1a6a3a741ef4321afe70d13c8203ab25c754875cdc9",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "lehnert1981",
+      "doi": "10.1207/s15516709cog0504_1",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Plot units and narrative summarization",
+          "registry": [
+            "Plot Units and Narrative Summarization*"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "lehnert",
+          "registry": "lehnert",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1981
+          ],
+          "registry": [
+            1981,
+            1981,
+            1981,
+            2010
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Cognitive Science",
+          "registry": [
+            "Cognitive Science"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "5",
+          "registry": "5",
+          "match": true
+        },
+        "issue": {
+          "reference": "4",
+          "registry": "4",
+          "match": true
+        },
+        "page": {
+          "reference": "293-331",
+          "registry": "293-331",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:24.672518+00:00",
+      "record_sha256": "884db5c2cf2eb98122b81434c853ae0969fd5b91efc0cc1491f15f88157adf47",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "barthes1975",
+      "doi": "10.2307/468419",
+      "outcome": "advisory",
+      "compared_fields": {
+        "title": {
+          "reference": "An introduction to the structural analysis of narrative",
+          "registry": [
+            "An Introduction to the Structural Analysis of Narrative"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "barthes",
+          "registry": "barthes",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1975
+          ],
+          "registry": [
+            1975,
+            1975,
+            1975
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "New Literary History",
+          "registry": [
+            "New Literary History"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "6",
+          "registry": "6",
+          "match": true
+        },
+        "issue": {
+          "reference": "2",
+          "registry": "2",
+          "match": true
+        },
+        "page": {
+          "reference": "237-272",
+          "registry": "237",
+          "match": false
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:25.300226+00:00",
+      "record_sha256": "c8453bc31e8630f0ba2c8f822d5aceb94829f9ea5547e29de810d1d01195f71a",
+      "suggestions": [],
+      "message": "different fields: page"
+    },
+    {
+      "id": "carroll2007",
+      "doi": "10.1007/s11098-007-9097-9",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Narrative closure",
+          "registry": [
+            "Narrative closure"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "carroll",
+          "registry": "carroll",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2007
+          ],
+          "registry": [
+            2007,
+            2007,
+            2007,
+            2007
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Philosophical Studies",
+          "registry": [
+            "Philosophical Studies"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "135",
+          "registry": "135",
+          "match": true
+        },
+        "issue": {
+          "reference": "1",
+          "registry": "1",
+          "match": true
+        },
+        "page": {
+          "reference": "1-15",
+          "registry": "1-15",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:25.992653+00:00",
+      "record_sha256": "33a79d661a76c685a680fc052530a8ba0528fc8a5955a67f929fcaa9180e3487",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "genette1980",
+      "doi": null,
+      "outcome": "unverified",
+      "compared_fields": {},
+      "registry": null,
+      "fetched_at": "2026-12-02T18:20:26.458701+00:00",
+      "record_sha256": null,
+      "suggestions": [
+        {
+          "DOI": "10.2307/2906507",
+          "title": [
+            "Narrative Discourse, an Essay in Method."
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.2307/1770890",
+          "title": [
+            "Narrative Discourse: An Essay in Method"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.2307/3683912",
+          "title": [
+            "Narrative Discourse: An Essay in Method",
+            "Textual Strategies: Perspectives in Post-Structuralist Criticism"
+          ],
+          "registry": "Crossref"
+        }
+      ],
+      "message": "no DOI; identity reviewed by the referee",
+      "unverified_reason": "no_doi"
+    },
+    {
+      "id": "maclane1978",
+      "doi": "10.1007/978-1-4757-4721-8",
+      "outcome": "advisory",
+      "compared_fields": {
+        "title": {
+          "reference": "Categories for the working mathematician",
+          "registry": [
+            "Categories for the Working Mathematician"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "mac lane",
+          "registry": "mac lane",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1978
+          ],
+          "registry": [
+            1978,
+            1978,
+            1978
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": null,
+          "registry": [
+            "Graduate Texts in Mathematics"
+          ],
+          "match": false
+        },
+        "volume": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "issue": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "page": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:27.088005+00:00",
+      "record_sha256": "8e87931b36cd78f138638bafda88c4e82cb15a0f4c97f8cee3dc77ba03848b6b",
+      "suggestions": [],
+      "message": "different fields: container-title"
+    },
+    {
+      "id": "shrout1979",
+      "doi": "10.1037/0033-2909.86.2.420",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Intraclass correlations: Uses in assessing rater reliability",
+          "registry": [
+            "Intraclass correlations: Uses in assessing rater reliability."
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "shrout",
+          "registry": "shrout",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1979
+          ],
+          "registry": [
+            1979,
+            1979,
+            1979
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Psychological Bulletin",
+          "registry": [
+            "Psychological Bulletin"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "86",
+          "registry": "86",
+          "match": true
+        },
+        "issue": {
+          "reference": "2",
+          "registry": "2",
+          "match": true
+        },
+        "page": {
+          "reference": "420-428",
+          "registry": "420-428",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:27.580779+00:00",
+      "record_sha256": "baacb15f0a44a58cb053de8bfc5e5f18574a934eb0e5581a75e637b9a7c6db1d",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "gilardi2023",
+      "doi": "10.1073/pnas.2305016120",
+      "outcome": "advisory",
+      "compared_fields": {
+        "title": {
+          "reference": "ChatGPT outperforms crowd workers for text-annotation tasks",
+          "registry": [
+            "ChatGPT outperforms crowd workers for text-annotation tasks"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "gilardi",
+          "registry": "gilardi",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2023
+          ],
+          "registry": [
+            2023,
+            2023,
+            2023,
+            2023
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Proceedings of the National Academy of Sciences",
+          "registry": [
+            "Proceedings of the National Academy of Sciences"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "120",
+          "registry": "120",
+          "match": true
+        },
+        "issue": {
+          "reference": "30",
+          "registry": "30",
+          "match": true
+        },
+        "page": {
+          "reference": "e2305016120",
+          "registry": null,
+          "match": false
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:20:28.134740+00:00",
+      "record_sha256": "7e79f9aeef2c229f6e66db4470947e9f6df27681565952d4c755476bf86fe8dd",
+      "suggestions": [],
+      "message": "different fields: page"
+    },
+    {
+      "id": "wpfilm2026",
+      "doi": null,
+      "outcome": "unverified",
+      "compared_fields": {},
+      "registry": null,
+      "fetched_at": "2026-12-02T18:20:28.614123+00:00",
+      "record_sha256": null,
+      "suggestions": [
+        {
+          "DOI": "10.3998/mpub.11778416.contributors.en",
+          "title": [
+            "Contributors"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.7551/mitpress/12366.003.0029",
+          "title": [
+            "Contributors"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1515/9783110376357-013",
+          "title": [
+            "Vom Universitäts-Professor zum Wikipedia-Administrator. Wie ich zu Wikipedia kam …"
+          ],
+          "registry": "Crossref"
+        }
+      ],
+      "message": "no DOI; identity reviewed by the referee",
+      "unverified_reason": "no_doi"
+    },
+    {
+      "id": "wptv2026",
+      "doi": null,
+      "outcome": "unverified",
+      "compared_fields": {},
+      "registry": null,
+      "fetched_at": "2026-12-02T18:20:29.123653+00:00",
+      "record_sha256": null,
+      "suggestions": [
+        {
+          "DOI": "10.3998/mpub.11778416.contributors.en",
+          "title": [
+            "Contributors"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.7551/mitpress/12366.003.0029",
+          "title": [
+            "Contributors"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1515/9783110376357-013",
+          "title": [
+            "Vom Universitäts-Professor zum Wikipedia-Administrator. Wie ich zu Wikipedia kam …"
+          ],
+          "registry": "Crossref"
+        }
+      ],
+      "message": "no DOI; identity reviewed by the referee",
+      "unverified_reason": "no_doi"
+    }
+  ]
+}

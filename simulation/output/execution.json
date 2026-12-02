@@ -1,0 +1,18 @@
+{
+ "status": "completed",
+ "steps": [
+  "analysis",
+  "figures"
+ ],
+ "meta": {
+  "seed": 20261202,
+  "python": "3.12.11",
+  "numpy": "2.0.2",
+  "matplotlib": "3.9.2",
+  "platform": "macOS-15.1-arm64-arm-64bit",
+  "primary_coder": "claude-opus-5-5__main",
+  "second_coder": "claude-sonnet-5-5__main",
+  "retest_coder": "claude-opus-5-5__retest",
+  "frozen_files_verified": 202
+ }
+}
